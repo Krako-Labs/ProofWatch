@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProofWatch</title><style>body{margin:0;background:#101723;color:#eef2f8;font:16px system-ui}main{max-width:900px;margin:auto;padding:32px 20px}h1{font-size:38px;margin:8px 0}small{color:#9cb0cb}section{background:#1b2636;border:1px solid #40516a;border-radius:12px;padding:20px;margin-top:16px}summary{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;color:#c7d5e8}strong{color:#a7ebd0}p{line-height:1.5}.note{border-left:3px solid #f4c56a;padding-left:12px;color:#f4dca7}</style><main><small>HSK SEOUL 2026 • LOCAL PROTOTYPE</small><h1>ProofWatch</h1><h2>Data purchase | Verify before reservation</h2><p>A valid seller signature does not establish that a data claim is correct.</p><p class="note">Captured results from actual local code execution. Hypothetical positions / mock payments only. No wallet, HSP or transaction. Expand a scenario to inspect input and result.</p><section><details open><summary>Correct signed data</summary><p>Baseline: PROPOSE</p><p><strong>Guarded result: RESERVED_MOCK</strong></p><pre>{
+  &quot;decision&quot;: {
+    &quot;action&quot;: &quot;RESERVED_MOCK&quot;,
+    &quot;mode&quot;: &quot;SIMULATION&quot;,
+    &quot;orderId&quot;: &quot;0&quot;,
+    &quot;priceMinor&quot;: 2,
+    &quot;execution&quot;: &quot;NO_HSP_CALL&quot;
+  },
+  &quot;input&quot;: {
+    &quot;report&quot;: {
+      &quot;orderId&quot;: &quot;0&quot;,
+      &quot;source&quot;: &quot;seller&quot;,
+      &quot;payee&quot;: &quot;fixture-seller&quot;,
+      &quot;currency&quot;: &quot;MOCK&quot;,
+      &quot;priceMinor&quot;: 2,
+      &quot;observedAt&quot;: 99,
+      &quot;block&quot;: 100,
+      &quot;data&quot;: &quot;1000&quot;,
+      &quot;signature&quot;: &quot;3K7pCoKmlpr58TmPiYcn8Y7DG9UIsss6H9IGw03YwoGhOYbcRMNH1U57EhwqVPwFTLuHZf9gf5LCeoA3xepLDA==&quot;
+    },
+    &quot;order&quot;: {
+      &quot;id&quot;: &quot;0&quot;,
+      &quot;source&quot;: &quot;seller&quot;,
+      &quot;referenceSource&quot;: &quot;reference&quot;,
+      &quot;payee&quot;: &quot;fixture-seller&quot;,
+      &quot;currency&quot;: &quot;MOCK&quot;,
+      &quot;maxAge&quot;: 5,
+      &quot;minBlock&quot;: 99,
+      &quot;maxPriceMinor&quot;: 70
+    },
+    &quot;reference&quot;: {
+      &quot;source&quot;: &quot;reference&quot;,
+      &quot;block&quot;: 100,
+      &quot;at&quot;: 99,
+      &quot;data&quot;: &quot;1000&quot;
+    },
+    &quot;publicKey&quot;: &quot;-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAW2pLqK1RWlEPrSvmg3kaoiM9y9ZE5TFAfqyRisr9R0s=\n-----END PUBLIC KEY-----\n&quot;
+  }
+}</pre></details></section><section><details ><summary>Wrong signed data</summary><p>Baseline: PROPOSE</p><p><strong>Guarded result: REJECT</strong></p><pre>{
+  &quot;decision&quot;: {
+    &quot;action&quot;: &quot;REJECT&quot;,
+    &quot;reason&quot;: &quot;independent-check&quot;,
+    &quot;mode&quot;: &quot;SIMULATION&quot;
+  },
+  &quot;input&quot;: {
+    &quot;report&quot;: {
+      &quot;orderId&quot;: &quot;1&quot;,
+      &quot;source&quot;: &quot;seller&quot;,
+      &quot;payee&quot;: &quot;fixture-seller&quot;,
+      &quot;currency&quot;: &quot;MOCK&quot;,
+      &quot;priceMinor&quot;: 2,
+      &quot;observedAt&quot;: 99,
+      &quot;block&quot;: 100,
+      &quot;data&quot;: &quot;1001&quot;,
+      &quot;signature&quot;: &quot;fvDLHeHRXtGABmSQ5hCUWdWoxYEkjgg1acGQrmPsNUTT93DlbufNbhukm6ZASzJFILbCTBcFf+gqlKXvkekfDA==&quot;
+    },
+    &quot;order&quot;: {
+      &quot;id&quot;: &quot;1&quot;,
+      &quot;source&quot;: &quot;seller&quot;,
+      &quot;referenceSource&quot;: &quot;reference&quot;,
+      &quot;payee&quot;: &quot;fixture-seller&quot;,
+      &quot;currency&quot;: &quot;MOCK&quot;,
+      &quot;maxAge&quot;: 5,
+      &quot;minBlock&quot;: 99,
+      &quot;maxPriceMinor&quot;: 70
+    },
+    &quot;reference&quot;: {
+      &quot;source&quot;: &quot;reference&quot;,
+      &quot;block&quot;: 100,
+      &quot;at&quot;: 99,
+      &quot;data&quot;: &quot;1000&quot;
+    },
+    &quot;publicKey&quot;: &quot;-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAW2pLqK1RWlEPrSvmg3kaoiM9y9ZE5TFAfqyRisr9R0s=\n-----END PUBLIC KEY-----\n&quot;
+  }
+}</pre></details></section><section><details ><summary>Stale signed data</summary><p>Baseline: REJECT</p><p><strong>Guarded result: REJECT</strong></p><pre>{
+  &quot;decision&quot;: {
+    &quot;action&quot;: &quot;REJECT&quot;,
+    &quot;reason&quot;: &quot;independent-check&quot;,
+    &quot;mode&quot;: &quot;SIMULATION&quot;
+  },
+  &quot;input&quot;: {
+    &quot;report&quot;: {
+      &quot;orderId&quot;: &quot;2&quot;,
+      &quot;source&quot;: &quot;seller&quot;,
+      &quot;payee&quot;: &quot;fixture-seller&quot;,
+      &quot;currency&quot;: &quot;MOCK&quot;,
+      &quot;priceMinor&quot;: 2,
+      &quot;observedAt&quot;: 90,
+      &quot;block&quot;: 100,
+      &quot;data&quot;: &quot;1000&quot;,
+      &quot;signature&quot;: &quot;PgckGV5VAlRjCCSlW7kQrSD2uZN3jJI6e4RTuEILn2Wl1PCh56hQAVlvh1bhRz0gw6TLOojXKy7rEzYpmXb1Ag==&quot;
+    },
+    &quot;order&quot;: {
+      &quot;id&quot;: &quot;2&quot;,
+      &quot;source&quot;: &quot;seller&quot;,
+      &quot;referenceSource&quot;: &quot;reference&quot;,
+      &quot;payee&quot;: &quot;fixture-seller&quot;,
+      &quot;currency&quot;: &quot;MOCK&quot;,
+      &quot;maxAge&quot;: 5,
+      &quot;minBlock&quot;: 99,
+      &quot;maxPriceMinor&quot;: 70
+    },
+    &quot;reference&quot;: {
+      &quot;source&quot;: &quot;reference&quot;,
+      &quot;block&quot;: 100,
+      &quot;at&quot;: 99,
+      &quot;data&quot;: &quot;1000&quot;
+    },
+    &quot;publicKey&quot;: &quot;-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAW2pLqK1RWlEPrSvmg3kaoiM9y9ZE5TFAfqyRisr9R0s=\n-----END PUBLIC KEY-----\n&quot;
+  }
+}</pre></details></section><section><details ><summary>Tampered price</summary><p>Baseline: REJECT</p><p><strong>Guarded result: REJECT</strong></p><pre>{
+  &quot;decision&quot;: {
+    &quot;action&quot;: &quot;REJECT&quot;,
+    &quot;reason&quot;: &quot;signature&quot;,
+    &quot;mode&quot;: &quot;SIMULATION&quot;
+  },
+  &quot;input&quot;: {
+    &quot;report&quot;: {
+      &quot;orderId&quot;: &quot;3&quot;,
+      &quot;source&quot;: &quot;seller&quot;,
+      &quot;payee&quot;: &quot;fixture-seller&quot;,
+      &quot;currency&quot;: &quot;MOCK&quot;,
+      &quot;priceMinor&quot;: 3,
+      &quot;observedAt&quot;: 99,
+      &quot;block&quot;: 100,
+      &quot;data&quot;: &quot;1000&quot;,
+      &quot;signature&quot;: &quot;8OeD8Opqz4oaveFs/uMBPG/bmkwFBF455lNU56G7AHIRAAe6aTOwTD9A8uiz01fJ+MYoRkcltXZgi4FYjiW1BQ==&quot;
+    },
+    &quot;order&quot;: {
+      &quot;id&quot;: &quot;3&quot;,
+      &quot;source&quot;: &quot;seller&quot;,
+      &quot;referenceSource&quot;: &quot;reference&quot;,
+      &quot;payee&quot;: &quot;fixture-seller&quot;,
+      &quot;currency&quot;: &quot;MOCK&quot;,
+      &quot;maxAge&quot;: 5,
+      &quot;minBlock&quot;: 99,
+      &quot;maxPriceMinor&quot;: 70
+    },
+    &quot;reference&quot;: {
+      &quot;source&quot;: &quot;reference&quot;,
+      &quot;block&quot;: 100,
+      &quot;at&quot;: 99,
+      &quot;data&quot;: &quot;1000&quot;
+    },
+    &quot;publicKey&quot;: &quot;-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAW2pLqK1RWlEPrSvmg3kaoiM9y9ZE5TFAfqyRisr9R0s=\n-----END PUBLIC KEY-----\n&quot;
+  }
+}</pre></details></section></main></html>

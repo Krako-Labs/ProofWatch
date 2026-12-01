@@ -1,0 +1,89 @@
+TAP version 13
+# Subtest: valid signed order proposes payment only
+ok 1 - valid signed order proposes payment only
+  ---
+  duration_ms: 1.026792
+  type: 'test'
+  ...
+# Subtest: stale or future block time blocked
+ok 2 - stale or future block time blocked
+  ---
+  duration_ms: 0.18725
+  type: 'test'
+  ...
+# Subtest: old block blocked
+ok 3 - old block blocked
+  ---
+  duration_ms: 0.100458
+  type: 'test'
+  ...
+# Subtest: wrong source/order or overprice blocked
+ok 4 - wrong source/order or overprice blocked
+  ---
+  duration_ms: 0.195333
+  type: 'test'
+  ...
+# Subtest: tampered data blocked
+ok 5 - tampered data blocked
+  ---
+  duration_ms: 0.211541
+  type: 'test'
+  ...
+# Subtest: judge demo cases execute the real local workflow
+ok 6 - judge demo cases execute the real local workflow
+  ---
+  duration_ms: 4.67475
+  type: 'test'
+  ...
+# Subtest: identical block identity required
+ok 7 - identical block identity required
+  ---
+  duration_ms: 0.5545
+  type: 'test'
+  ...
+# Subtest: read-only and malformed response fail closed
+ok 8 - read-only and malformed response fail closed
+  ---
+  duration_ms: 0.272458
+  type: 'test'
+  ...
+# [{"kind":"valid","signedFreshBaseline":"PROPOSE","guarded":"RESERVED_MOCK"},{"kind":"seller-signed false datum","signedFreshBaseline":"PROPOSE","guarded":"REJECT"},{"kind":"stale reference","signedFreshBaseline":"PROPOSE","guarded":"REJECT"}]
+# Subtest: valid signature and independent data reserve mock budget
+ok 9 - valid signature and independent data reserve mock budget
+  ---
+  duration_ms: 1.438209
+  type: 'test'
+  ...
+# Subtest: signed wrong data, stale reference, wrong payee rejected
+ok 10 - signed wrong data, stale reference, wrong payee rejected
+  ---
+  duration_ms: 0.331833
+  type: 'test'
+  ...
+# Subtest: forged signature and price tamper rejected
+ok 11 - forged signature and price tamper rejected
+  ---
+  duration_ms: 0.297667
+  type: 'test'
+  ...
+# Subtest: persistent reservation, duplicate and cumulative budget across restart
+ok 12 - persistent reservation, duplicate and cumulative budget across restart
+  ---
+  duration_ms: 3.500167
+  type: 'test'
+  ...
+# Subtest: same input comparison with strong signed-freshness baseline
+ok 13 - same input comparison with strong signed-freshness baseline
+  ---
+  duration_ms: 1.574917
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 68.501209

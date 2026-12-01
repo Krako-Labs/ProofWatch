@@ -1,0 +1,160 @@
+[
+  {
+    "label": "Correct signed data",
+    "baseline": "PROPOSE",
+    "guarded": {
+      "action": "RESERVED_MOCK",
+      "mode": "SIMULATION",
+      "orderId": "0",
+      "priceMinor": 2,
+      "execution": "NO_HSP_CALL"
+    },
+    "input": {
+      "report": {
+        "orderId": "0",
+        "source": "seller",
+        "payee": "fixture-seller",
+        "currency": "MOCK",
+        "priceMinor": 2,
+        "observedAt": 99,
+        "block": 100,
+        "data": "1000",
+        "signature": "3K7pCoKmlpr58TmPiYcn8Y7DG9UIsss6H9IGw03YwoGhOYbcRMNH1U57EhwqVPwFTLuHZf9gf5LCeoA3xepLDA=="
+      },
+      "order": {
+        "id": "0",
+        "source": "seller",
+        "referenceSource": "reference",
+        "payee": "fixture-seller",
+        "currency": "MOCK",
+        "maxAge": 5,
+        "minBlock": 99,
+        "maxPriceMinor": 70
+      },
+      "reference": {
+        "source": "reference",
+        "block": 100,
+        "at": 99,
+        "data": "1000"
+      },
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAW2pLqK1RWlEPrSvmg3kaoiM9y9ZE5TFAfqyRisr9R0s=\n-----END PUBLIC KEY-----\n"
+    }
+  },
+  {
+    "label": "Wrong signed data",
+    "baseline": "PROPOSE",
+    "guarded": {
+      "action": "REJECT",
+      "reason": "independent-check",
+      "mode": "SIMULATION"
+    },
+    "input": {
+      "report": {
+        "orderId": "1",
+        "source": "seller",
+        "payee": "fixture-seller",
+        "currency": "MOCK",
+        "priceMinor": 2,
+        "observedAt": 99,
+        "block": 100,
+        "data": "1001",
+        "signature": "fvDLHeHRXtGABmSQ5hCUWdWoxYEkjgg1acGQrmPsNUTT93DlbufNbhukm6ZASzJFILbCTBcFf+gqlKXvkekfDA=="
+      },
+      "order": {
+        "id": "1",
+        "source": "seller",
+        "referenceSource": "reference",
+        "payee": "fixture-seller",
+        "currency": "MOCK",
+        "maxAge": 5,
+        "minBlock": 99,
+        "maxPriceMinor": 70
+      },
+      "reference": {
+        "source": "reference",
+        "block": 100,
+        "at": 99,
+        "data": "1000"
+      },
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAW2pLqK1RWlEPrSvmg3kaoiM9y9ZE5TFAfqyRisr9R0s=\n-----END PUBLIC KEY-----\n"
+    }
+  },
+  {
+    "label": "Stale signed data",
+    "baseline": "REJECT",
+    "guarded": {
+      "action": "REJECT",
+      "reason": "independent-check",
+      "mode": "SIMULATION"
+    },
+    "input": {
+      "report": {
+        "orderId": "2",
+        "source": "seller",
+        "payee": "fixture-seller",
+        "currency": "MOCK",
+        "priceMinor": 2,
+        "observedAt": 90,
+        "block": 100,
+        "data": "1000",
+        "signature": "PgckGV5VAlRjCCSlW7kQrSD2uZN3jJI6e4RTuEILn2Wl1PCh56hQAVlvh1bhRz0gw6TLOojXKy7rEzYpmXb1Ag=="
+      },
+      "order": {
+        "id": "2",
+        "source": "seller",
+        "referenceSource": "reference",
+        "payee": "fixture-seller",
+        "currency": "MOCK",
+        "maxAge": 5,
+        "minBlock": 99,
+        "maxPriceMinor": 70
+      },
+      "reference": {
+        "source": "reference",
+        "block": 100,
+        "at": 99,
+        "data": "1000"
+      },
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAW2pLqK1RWlEPrSvmg3kaoiM9y9ZE5TFAfqyRisr9R0s=\n-----END PUBLIC KEY-----\n"
+    }
+  },
+  {
+    "label": "Tampered price",
+    "baseline": "REJECT",
+    "guarded": {
+      "action": "REJECT",
+      "reason": "signature",
+      "mode": "SIMULATION"
+    },
+    "input": {
+      "report": {
+        "orderId": "3",
+        "source": "seller",
+        "payee": "fixture-seller",
+        "currency": "MOCK",
+        "priceMinor": 3,
+        "observedAt": 99,
+        "block": 100,
+        "data": "1000",
+        "signature": "8OeD8Opqz4oaveFs/uMBPG/bmkwFBF455lNU56G7AHIRAAe6aTOwTD9A8uiz01fJ+MYoRkcltXZgi4FYjiW1BQ=="
+      },
+      "order": {
+        "id": "3",
+        "source": "seller",
+        "referenceSource": "reference",
+        "payee": "fixture-seller",
+        "currency": "MOCK",
+        "maxAge": 5,
+        "minBlock": 99,
+        "maxPriceMinor": 70
+      },
+      "reference": {
+        "source": "reference",
+        "block": 100,
+        "at": 99,
+        "data": "1000"
+      },
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAW2pLqK1RWlEPrSvmg3kaoiM9y9ZE5TFAfqyRisr9R0s=\n-----END PUBLIC KEY-----\n"
+    }
+  }
+]
