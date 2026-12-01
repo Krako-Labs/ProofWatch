@@ -1,0 +1,117 @@
+{
+  "browser": "Chrome CDP",
+  "checks": [
+    {
+      "width": 1200,
+      "action": "RESERVED_MOCK",
+      "label": "Correct signed data",
+      "runId": "8130b908-6144-49df-b875-0e16a4a216eb",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "REJECT",
+      "label": "Wrong signed data",
+      "runId": "3e64b851-8ffd-4505-8591-59e6164c68dc",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "REJECT",
+      "label": "Stale signed data",
+      "runId": "3b4522c4-8be6-4829-ab04-dabaa1db3b13",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "REJECT",
+      "label": "Tampered price",
+      "runId": "6c0fac37-3556-473e-bcdc-1423253f509a",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "RESERVED_MOCK",
+      "label": "Exact feed request",
+      "runId": "f903cde2-2f50-40af-9a85-428bf2e7acb0",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "REJECT",
+      "label": "Wrong feed same value",
+      "runId": "9b8ff5ee-e773-4d75-9dcb-d8d25780f49b",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "REJECT",
+      "label": "Wrong block",
+      "runId": "82008982-a88e-4713-b2e9-e371ed863c05",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "REJECT",
+      "label": "False signed value",
+      "runId": "753232e5-f74b-46e1-9887-2ddfc0ee26a9",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "RESERVED_MOCK",
+      "label": "Correct signed data",
+      "runId": "5375b25d-3678-4bb0-9b57-04689aec147c",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "REJECT",
+      "label": "Wrong signed data",
+      "runId": "968ac11f-51e2-4abe-99a6-5727542e4c23",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "REJECT",
+      "label": "Stale signed data",
+      "runId": "dba99932-cad5-4192-995d-31bfdb5e3372",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "REJECT",
+      "label": "Tampered price",
+      "runId": "b3ee6ac5-9368-4fa8-b24b-6cba8e7e6bbb",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "RESERVED_MOCK",
+      "label": "Exact feed request",
+      "runId": "0f2b5cd5-38e8-42f2-8b14-1a0028c0508a",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "REJECT",
+      "label": "Wrong feed same value",
+      "runId": "5cc68f7e-f5d7-455b-a197-bf0796c8b61e",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "REJECT",
+      "label": "Wrong block",
+      "runId": "81090849-985a-455f-8c7b-5336d226654b",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "REJECT",
+      "label": "False signed value",
+      "runId": "6a7e5093-17ab-433f-bf77-9a6c83be44b0",
+      "overflow": false
+    }
+  ]
+}

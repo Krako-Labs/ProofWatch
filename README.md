@@ -13,3 +13,7 @@ Run the full local suite with `node --test --test-reporter=tap *.test.mjs`. Prio
 ## Additional local proof (December 2, 06:00)
 
 Exact feed/chain/block request binding in seller-signed report plus independent value verification. `node --test feed-order.test.mjs`; fixture baseline uses signature and freshness only.
+
+## Additional interactive proof cases
+
+Run the loopback demo with `node interactive.mjs`. The new scenarios exercise the latest proof module through the actual HTTP endpoint, not prerecorded outcomes. All trading inputs here are synthetic; no wallet or transaction. Payment examples use local mock receipts or signed fixtures, not HSP. ActionPay reads only the fixed contest artifact and each scenario uses an isolated order. See `evidence/browser-07.json` and `evidence/tests-07.log`.
