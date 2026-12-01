@@ -1,0 +1,13 @@
+✔ valid signed order proposes payment only (1.013333ms)
+✔ stale or future block time blocked (0.171708ms)
+✔ old block blocked (0.101833ms)
+✔ wrong source/order or overprice blocked (0.194208ms)
+✔ tampered data blocked (0.210958ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 67.28925
