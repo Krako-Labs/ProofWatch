@@ -1,0 +1,127 @@
+{
+  "mode": "LIVE CHAIN READS + MOCK PURCHASE",
+  "at": "2026-12-01T18:00:47.543Z",
+  "block": "0x1d780e6",
+  "hash": "0xc7b8229c8dbf1640fe5863694d5ea5f98024ef6a8be62725aeb1e455f15868dd",
+  "results": [
+    {
+      "feed": "0x86CE42c1b714149Dc3A7b17169EF67b5F78A224b",
+      "tampered": false,
+      "report": {
+        "orderId": "0x86CE42-signed-correct",
+        "source": "official-rpc",
+        "payee": "mock-seller",
+        "currency": "MOCK",
+        "priceMinor": 2,
+        "observedAt": 1796095855,
+        "block": 30900454,
+        "data": "8167187",
+        "signature": "ZaW8z4BLltdlD+kEw5zvtc5YoPWIsx9yNYHQ9XoB/1wg2SkQlsJggBDu2o3WfS+1DBZ9acwU2uwzaLZs75I3DQ=="
+      },
+      "reference": {
+        "answer": "8167187",
+        "updated": 1796095855,
+        "round": "18446744073709573233",
+        "raw": "0x000000000000000000000000000000000000000000000001000000000000547100000000000000000000000000000000000000000000000000000000007c9f13000000000000000000000000000000000000000000000000000000006b0e3f6f000000000000000000000000000000000000000000000000000000006b0e3f6f0000000000000000000000000000000000000000000000010000000000005471",
+        "decimals": 8,
+        "feed": "0x86CE42c1b714149Dc3A7b17169EF67b5F78A224b"
+      },
+      "baselineSignedAndFresh": false,
+      "decision": {
+        "action": "REJECT",
+        "reason": "independent-check",
+        "mode": "SIMULATION"
+      }
+    },
+    {
+      "feed": "0x86CE42c1b714149Dc3A7b17169EF67b5F78A224b",
+      "tampered": true,
+      "report": {
+        "orderId": "0x86CE42-signed-wrong",
+        "source": "official-rpc",
+        "payee": "mock-seller",
+        "currency": "MOCK",
+        "priceMinor": 2,
+        "observedAt": 1796095855,
+        "block": 30900454,
+        "data": "8167188",
+        "signature": "BWmPIrT3ZZbx0PyoqWLhJ+hEH67bcNyZvYeROdWQjKPCRBG/Toc9MXig0kcuoMu8Ti+K9U5i2WfKF+Bt1IjVAg=="
+      },
+      "reference": {
+        "answer": "8167187",
+        "updated": 1796095855,
+        "round": "18446744073709573233",
+        "raw": "0x000000000000000000000000000000000000000000000001000000000000547100000000000000000000000000000000000000000000000000000000007c9f13000000000000000000000000000000000000000000000000000000006b0e3f6f000000000000000000000000000000000000000000000000000000006b0e3f6f0000000000000000000000000000000000000000000000010000000000005471",
+        "decimals": 8,
+        "feed": "0x86CE42c1b714149Dc3A7b17169EF67b5F78A224b"
+      },
+      "baselineSignedAndFresh": false,
+      "decision": {
+        "action": "REJECT",
+        "reason": "independent-check",
+        "mode": "SIMULATION"
+      }
+    },
+    {
+      "feed": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56",
+      "tampered": false,
+      "report": {
+        "orderId": "0x244Ce3-signed-correct",
+        "source": "official-rpc",
+        "payee": "mock-seller",
+        "currency": "MOCK",
+        "priceMinor": 2,
+        "observedAt": 1796112003,
+        "block": 30900454,
+        "data": "99973163",
+        "signature": "71mnADv1oolDLUSgbYYDJZQUo7c6MV2FLC+sM/eDG2HCcpgTDdHaTHGlZ5Doynh/7ukMX8Ei+nRV0djTn1LWCQ=="
+      },
+      "reference": {
+        "answer": "99973163",
+        "updated": 1796112003,
+        "round": "18446744073709552334",
+        "raw": "0x00000000000000000000000000000000000000000000000100000000000002ce0000000000000000000000000000000000000000000000000000000005f5782b000000000000000000000000000000000000000000000000000000006b0e7e83000000000000000000000000000000000000000000000000000000006b0e7e8300000000000000000000000000000000000000000000000100000000000002ce",
+        "decimals": 8,
+        "feed": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56"
+      },
+      "baselineSignedAndFresh": true,
+      "decision": {
+        "action": "RESERVED_MOCK",
+        "mode": "SIMULATION",
+        "orderId": "0x244Ce3-signed-correct",
+        "priceMinor": 2,
+        "execution": "NO_HSP_CALL"
+      }
+    },
+    {
+      "feed": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56",
+      "tampered": true,
+      "report": {
+        "orderId": "0x244Ce3-signed-wrong",
+        "source": "official-rpc",
+        "payee": "mock-seller",
+        "currency": "MOCK",
+        "priceMinor": 2,
+        "observedAt": 1796112003,
+        "block": 30900454,
+        "data": "99973164",
+        "signature": "3Q6enfar2grl+iVjJOtHToQ3q0T4sr9KHcx2HkiIY0yUVeLru5ODH0DwRzCvy3OjMLRFraFh0TBxqyGzGnPQAQ=="
+      },
+      "reference": {
+        "answer": "99973163",
+        "updated": 1796112003,
+        "round": "18446744073709552334",
+        "raw": "0x00000000000000000000000000000000000000000000000100000000000002ce0000000000000000000000000000000000000000000000000000000005f5782b000000000000000000000000000000000000000000000000000000006b0e7e83000000000000000000000000000000000000000000000000000000006b0e7e8300000000000000000000000000000000000000000000000100000000000002ce",
+        "decimals": 8,
+        "feed": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56"
+      },
+      "baselineSignedAndFresh": true,
+      "decision": {
+        "action": "REJECT",
+        "reason": "independent-check",
+        "mode": "SIMULATION"
+      }
+    }
+  ],
+  "limit": "Separate RPC endpoints can share infrastructure; no proof of independent consensus or real payment."
+}

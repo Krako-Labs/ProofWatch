@@ -1,0 +1,21 @@
+✔ valid signed order proposes payment only (1.108584ms)
+✔ stale or future block time blocked (0.17525ms)
+✔ old block blocked (0.103875ms)
+✔ wrong source/order or overprice blocked (0.197084ms)
+✔ tampered data blocked (0.214708ms)
+✔ identical block identity required (0.412834ms)
+✔ read-only and malformed response fail closed (0.231917ms)
+[{"kind":"valid","signedFreshBaseline":"PROPOSE","guarded":"RESERVED_MOCK"},{"kind":"seller-signed false datum","signedFreshBaseline":"PROPOSE","guarded":"REJECT"},{"kind":"stale reference","signedFreshBaseline":"PROPOSE","guarded":"REJECT"}]
+✔ valid signature and independent data reserve mock budget (1.506959ms)
+✔ signed wrong data, stale reference, wrong payee rejected (0.349167ms)
+✔ forged signature and price tamper rejected (0.293542ms)
+✔ persistent reservation, duplicate and cumulative budget across restart (2.718916ms)
+✔ same input comparison with strong signed-freshness baseline (1.337458ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.01575
