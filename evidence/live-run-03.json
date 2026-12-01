@@ -1,0 +1,65 @@
+{
+  "mode": "LIVE CHAIN READS + MOCK PURCHASE",
+  "at": "2026-12-01T18:00:11.671Z",
+  "block": "0x1d780d5",
+  "hash": "0xc0e0716ecf1732372ff3e81d701329bdab7f74f10dd5880a2797d1f338ae53cc",
+  "oracleA": {
+    "answer": "8167187",
+    "updated": 1796095855,
+    "round": "18446744073709573233",
+    "raw": "0x000000000000000000000000000000000000000000000001000000000000547100000000000000000000000000000000000000000000000000000000007c9f13000000000000000000000000000000000000000000000000000000006b0e3f6f000000000000000000000000000000000000000000000000000000006b0e3f6f0000000000000000000000000000000000000000000000010000000000005471",
+    "decimals": 8,
+    "feed": "0x86CE42c1b714149Dc3A7b17169EF67b5F78A224b"
+  },
+  "oracleB": {
+    "answer": "8167187",
+    "updated": 1796095855,
+    "round": "18446744073709573233",
+    "raw": "0x000000000000000000000000000000000000000000000001000000000000547100000000000000000000000000000000000000000000000000000000007c9f13000000000000000000000000000000000000000000000000000000006b0e3f6f000000000000000000000000000000000000000000000000000000006b0e3f6f0000000000000000000000000000000000000000000000010000000000005471",
+    "decimals": 8,
+    "feed": "0x86CE42c1b714149Dc3A7b17169EF67b5F78A224b"
+  },
+  "results": [
+    {
+      "tampered": false,
+      "report": {
+        "orderId": "signed-correct",
+        "source": "official-rpc",
+        "payee": "mock-seller",
+        "currency": "MOCK",
+        "priceMinor": 2,
+        "observedAt": 1796095855,
+        "block": 30900437,
+        "data": "8167187",
+        "signature": "H7QRczS3mB9Eg2rjV6BDt/K6/G4RBZUZQW9e++KbsVZqlE1h7W//DGYgIavax0WJHb3Uf5OZ1Um0ETCkRDNECg=="
+      },
+      "baselineSignedOnly": true,
+      "decision": {
+        "action": "REJECT",
+        "reason": "independent-check",
+        "mode": "SIMULATION"
+      }
+    },
+    {
+      "tampered": true,
+      "report": {
+        "orderId": "signed-wrong",
+        "source": "official-rpc",
+        "payee": "mock-seller",
+        "currency": "MOCK",
+        "priceMinor": 2,
+        "observedAt": 1796095855,
+        "block": 30900437,
+        "data": "8167188",
+        "signature": "8waahMK0zt7R1OU19pvpmuCHwFq3IyAo/5KI9AHJbr868XWdjpqjDDOMViKd3kAmpFg7YIYDFBnyMGqreZ1hAw=="
+      },
+      "baselineSignedOnly": true,
+      "decision": {
+        "action": "REJECT",
+        "reason": "independent-check",
+        "mode": "SIMULATION"
+      }
+    }
+  ],
+  "limit": "Separate RPC endpoints can share infrastructure; no proof of independent consensus or real payment."
+}

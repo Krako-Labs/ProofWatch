@@ -1,0 +1,83 @@
+TAP version 13
+# Subtest: valid signed order proposes payment only
+ok 1 - valid signed order proposes payment only
+  ---
+  duration_ms: 1.038583
+  type: 'test'
+  ...
+# Subtest: stale or future block time blocked
+ok 2 - stale or future block time blocked
+  ---
+  duration_ms: 0.17175
+  type: 'test'
+  ...
+# Subtest: old block blocked
+ok 3 - old block blocked
+  ---
+  duration_ms: 0.102417
+  type: 'test'
+  ...
+# Subtest: wrong source/order or overprice blocked
+ok 4 - wrong source/order or overprice blocked
+  ---
+  duration_ms: 0.194542
+  type: 'test'
+  ...
+# Subtest: tampered data blocked
+ok 5 - tampered data blocked
+  ---
+  duration_ms: 0.214084
+  type: 'test'
+  ...
+# Subtest: identical block identity required
+ok 6 - identical block identity required
+  ---
+  duration_ms: 0.409792
+  type: 'test'
+  ...
+# Subtest: read-only and malformed response fail closed
+ok 7 - read-only and malformed response fail closed
+  ---
+  duration_ms: 0.223
+  type: 'test'
+  ...
+# [{"kind":"valid","signedFreshBaseline":"PROPOSE","guarded":"RESERVED_MOCK"},{"kind":"seller-signed false datum","signedFreshBaseline":"PROPOSE","guarded":"REJECT"},{"kind":"stale reference","signedFreshBaseline":"PROPOSE","guarded":"REJECT"}]
+# Subtest: valid signature and independent data reserve mock budget
+ok 8 - valid signature and independent data reserve mock budget
+  ---
+  duration_ms: 2.243584
+  type: 'test'
+  ...
+# Subtest: signed wrong data, stale reference, wrong payee rejected
+ok 9 - signed wrong data, stale reference, wrong payee rejected
+  ---
+  duration_ms: 0.354792
+  type: 'test'
+  ...
+# Subtest: forged signature and price tamper rejected
+ok 10 - forged signature and price tamper rejected
+  ---
+  duration_ms: 0.302292
+  type: 'test'
+  ...
+# Subtest: persistent reservation, duplicate and cumulative budget across restart
+ok 11 - persistent reservation, duplicate and cumulative budget across restart
+  ---
+  duration_ms: 3.574375
+  type: 'test'
+  ...
+# Subtest: same input comparison with strong signed-freshness baseline
+ok 12 - same input comparison with strong signed-freshness baseline
+  ---
+  duration_ms: 0.960542
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65.0435
