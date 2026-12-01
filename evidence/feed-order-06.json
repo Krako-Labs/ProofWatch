@@ -1,0 +1,172 @@
+[
+  {
+    "kind": "correct",
+    "baseline": true,
+    "decision": {
+      "action": "RESERVED_MOCK",
+      "mode": "SIMULATION",
+      "orderId": "0",
+      "priceMinor": 2,
+      "execution": "NO_HSP_CALL"
+    },
+    "order": {
+      "id": "0",
+      "source": "seller",
+      "payee": "mock-seller",
+      "currency": "MOCK",
+      "referenceSource": "ref",
+      "maxAge": 5,
+      "minBlock": 99,
+      "maxPriceMinor": 10,
+      "feed": "HSK/USD",
+      "chain": 177,
+      "block": 100
+    },
+    "report": {
+      "orderId": "0",
+      "source": "seller",
+      "payee": "mock-seller",
+      "currency": "MOCK",
+      "priceMinor": 2,
+      "observedAt": 99,
+      "block": 100,
+      "data": "[\"HSK/USD\",177,100,\"1000\"]",
+      "signature": "jJvgSPuRq+cJojwzJR/Aq8JzKKpHShieOvOOHIWFfmQHVhVmbEZso0YOt0xxxtDhFz5swvffC5KgSE+/Ur85Ag=="
+    },
+    "reference": {
+      "source": "ref",
+      "at": 99,
+      "block": 100,
+      "feed": "HSK/USD",
+      "chain": 177,
+      "answer": "1000"
+    },
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAfH+oT5sJlX0yHRslae4eVwn2fAdowU9a1gxzdEEnYBw=\n-----END PUBLIC KEY-----\n"
+  },
+  {
+    "kind": "wrong-feed-same-value",
+    "baseline": true,
+    "decision": {
+      "action": "REJECT",
+      "reason": "request-binding",
+      "mode": "SIMULATION"
+    },
+    "order": {
+      "id": "1",
+      "source": "seller",
+      "payee": "mock-seller",
+      "currency": "MOCK",
+      "referenceSource": "ref",
+      "maxAge": 5,
+      "minBlock": 99,
+      "maxPriceMinor": 10,
+      "feed": "HSK/USD",
+      "chain": 177,
+      "block": 100
+    },
+    "report": {
+      "orderId": "1",
+      "source": "seller",
+      "payee": "mock-seller",
+      "currency": "MOCK",
+      "priceMinor": 2,
+      "observedAt": 99,
+      "block": 100,
+      "data": "[\"USDC/USD\",177,100,\"1000\"]",
+      "signature": "v8GNQRxR1jkKE8QMutDBostamtL91JLFGnlehO2B57aABzVpicF+APVn1DUswUdO0DYUoTZ0MQg4xqbqyCtfCw=="
+    },
+    "reference": {
+      "source": "ref",
+      "at": 99,
+      "block": 100,
+      "feed": "HSK/USD",
+      "chain": 177,
+      "answer": "1000"
+    },
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAfH+oT5sJlX0yHRslae4eVwn2fAdowU9a1gxzdEEnYBw=\n-----END PUBLIC KEY-----\n"
+  },
+  {
+    "kind": "wrong-block",
+    "baseline": true,
+    "decision": {
+      "action": "REJECT",
+      "reason": "request-binding",
+      "mode": "SIMULATION"
+    },
+    "order": {
+      "id": "2",
+      "source": "seller",
+      "payee": "mock-seller",
+      "currency": "MOCK",
+      "referenceSource": "ref",
+      "maxAge": 5,
+      "minBlock": 99,
+      "maxPriceMinor": 10,
+      "feed": "HSK/USD",
+      "chain": 177,
+      "block": 100
+    },
+    "report": {
+      "orderId": "2",
+      "source": "seller",
+      "payee": "mock-seller",
+      "currency": "MOCK",
+      "priceMinor": 2,
+      "observedAt": 99,
+      "block": 101,
+      "data": "[\"HSK/USD\",177,101,\"1000\"]",
+      "signature": "1GILVQuY8qgfLfI5vYaVhSN1RFz7XySbDf80ve0ahgjGMFIxXPUA3c8Kb7grZZGrss63Tnz6/ywOtd05e6P5Cg=="
+    },
+    "reference": {
+      "source": "ref",
+      "at": 99,
+      "block": 100,
+      "feed": "HSK/USD",
+      "chain": 177,
+      "answer": "1000"
+    },
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAfH+oT5sJlX0yHRslae4eVwn2fAdowU9a1gxzdEEnYBw=\n-----END PUBLIC KEY-----\n"
+  },
+  {
+    "kind": "false-value",
+    "baseline": true,
+    "decision": {
+      "action": "REJECT",
+      "reason": "independent-check",
+      "mode": "SIMULATION"
+    },
+    "order": {
+      "id": "3",
+      "source": "seller",
+      "payee": "mock-seller",
+      "currency": "MOCK",
+      "referenceSource": "ref",
+      "maxAge": 5,
+      "minBlock": 99,
+      "maxPriceMinor": 10,
+      "feed": "HSK/USD",
+      "chain": 177,
+      "block": 100
+    },
+    "report": {
+      "orderId": "3",
+      "source": "seller",
+      "payee": "mock-seller",
+      "currency": "MOCK",
+      "priceMinor": 2,
+      "observedAt": 99,
+      "block": 100,
+      "data": "[\"HSK/USD\",177,100,\"1001\"]",
+      "signature": "FnfJkIwt3HjATUBkcThUgr1+qwdaj67nG1ons0SGcCq4UHb4EaSQarNtwDm/3KJEOvfDpXaUXCh73yBakHDpBw=="
+    },
+    "reference": {
+      "source": "ref",
+      "at": 99,
+      "block": 100,
+      "feed": "HSK/USD",
+      "chain": 177,
+      "answer": "1000"
+    },
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAfH+oT5sJlX0yHRslae4eVwn2fAdowU9a1gxzdEEnYBw=\n-----END PUBLIC KEY-----\n"
+  }
+]

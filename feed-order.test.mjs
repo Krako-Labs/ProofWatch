@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {compare} from './feed-order.mjs';
+test('signed and fresh is insufficient for exact feed request',()=>{const r=compare();assert.deepEqual(r.map(x=>x.baseline),[true,true,true,true]);assert.deepEqual(r.map(x=>x.decision.action),['RESERVED_MOCK','REJECT','REJECT','REJECT']);assert.equal(r[1].decision.reason,'request-binding');assert.equal(r[3].decision.reason,'independent-check')});
