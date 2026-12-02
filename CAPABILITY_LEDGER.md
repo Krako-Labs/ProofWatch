@@ -40,3 +40,7 @@ Run: `node intent-purchase.mjs`. See evidence/run-13.json and .exit; no wallet, 
 ## 14:00 current evidence UI
 
 POST /current-evidence uses fixed Node child command intent-purchase.mjs, single in-flight request, loopback origin checks, bounded output and time. No real transaction. QA evidence recorded separately.
+
+## 15:08 current workflow update
+
+Separate local seller subprocess now performs its own bounded AI inference before reading a supported feed. Buyer still verifies and reserves mock only. No independent model host.

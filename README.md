@@ -51,3 +51,7 @@ Run `node intent-purchase.mjs` and inspect `evidence/run-13.json` and its exit s
 ## Current evidence in the browser (December 2, 14:00)
 
 Run `node interactive.mjs`, open the printed loopback URL, and select **Verify live oracle purchase**. Run local AI intent and compare independent RPC reads with signed test reports. Payment reservation is mock only. The server starts the current workflow on every accepted request, rather than loading an old JSON file. The raw result is shown separately from fixture scenarios. A failed request displays unavailable, not fabricated evidence. Reproduce via `node qa-current.mjs`; no wallet or HSP access.
+
+### Current workflow update (December 2)
+
+Separate local seller subprocess now performs its own bounded AI inference before reading a supported feed. Buyer still verifies and reserves mock only. No independent model host.
