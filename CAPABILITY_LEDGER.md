@@ -46,3 +46,8 @@ POST /current-evidence uses fixed Node child command intent-purchase.mjs, single
 Separate local seller subprocess now performs its own bounded AI inference before reading a supported feed. Buyer still verifies and reserves mock only. No independent model host.
 
 - HSP QA live read-only schema and chain config adapter implemented; payment remains gated.
+
+
+## 20:00 KST regression checkpoint
+
+Reject future QA configuration, invalid clock, and ambiguous token configuration; local preview only. Reproduce with node --test *.test.mjs. Evidence: evidence/tests-2000.tap. No wallet use, order, signing, submission or settlement.

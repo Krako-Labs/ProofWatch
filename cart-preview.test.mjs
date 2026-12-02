@@ -3,3 +3,5 @@ const order={feed:'feed',block:10,maxAge:60},reference={answer:'100'},report={da
 test('correct local proof yields distinct unapproved preview only',()=>{const p=preview(w,c,now);assert.equal(p.status,'AWAITING_RECIPIENT_CONFIRMATION');assert.equal(p.recipient,null);assert.equal(p.amountUSD,null);assert.equal(p.payment,'NOT_EXECUTED');assert.notEqual(p.orderId,preview(w,c,now).orderId)});
 test('rejected data or mismatched reference cannot yield preview',()=>{assert.equal(preview({...w,results:[]},c,now).status,'HOLD');assert.equal(preview({...w,results:[{...w.results[0],reference:{answer:'101'}}]},c,now).status,'HOLD')});
 test('stale config or report fails closed',()=>{assert.equal(preview(w,c,now+61000).status,'HOLD');assert.equal(preview(w,{...c,chainId:177},now).status,'HOLD')});
+
+test('future QA time, invalid clock, malformed or ambiguous supported token list all hold',()=>{for(const [config,n] of [[{...c,at:new Date(now+1000).toISOString()},now],[c,NaN],[{...c,tokens:{}},now],[{...c,tokens:[null]},now],[{...c,tokens:[...c.tokens,...c.tokens]},now]])assert.equal(preview(w,config,n).status,'HOLD')});
