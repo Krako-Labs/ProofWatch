@@ -1,0 +1,132 @@
+TAP version 13
+# Subtest: model selection is a closed enum and never a command
+ok 1 - model selection is a closed enum and never a command
+  ---
+  duration_ms: 11.320125
+  type: 'test'
+  ...
+# Subtest: same fresh observations reject signed wrong feed and wrong value
+ok 2 - same fresh observations reject signed wrong feed and wrong value
+  ---
+  duration_ms: 3.541166
+  type: 'test'
+  ...
+# Subtest: valid signed order proposes payment only
+ok 3 - valid signed order proposes payment only
+  ---
+  duration_ms: 1.190791
+  type: 'test'
+  ...
+# Subtest: stale or future block time blocked
+ok 4 - stale or future block time blocked
+  ---
+  duration_ms: 0.183417
+  type: 'test'
+  ...
+# Subtest: old block blocked
+ok 5 - old block blocked
+  ---
+  duration_ms: 0.1085
+  type: 'test'
+  ...
+# Subtest: wrong source/order or overprice blocked
+ok 6 - wrong source/order or overprice blocked
+  ---
+  duration_ms: 0.196208
+  type: 'test'
+  ...
+# Subtest: tampered data blocked
+ok 7 - tampered data blocked
+  ---
+  duration_ms: 0.220541
+  type: 'test'
+  ...
+# Subtest: judge demo cases execute the real local workflow
+ok 8 - judge demo cases execute the real local workflow
+  ---
+  duration_ms: 6.776125
+  type: 'test'
+  ...
+# Subtest: signed and fresh is insufficient for exact feed request
+ok 9 - signed and fresh is insufficient for exact feed request
+  ---
+  duration_ms: 3.697792
+  type: 'test'
+  ...
+# Subtest: intent must be explicit and model output exactly match
+ok 10 - intent must be explicit and model output exactly match
+  ---
+  duration_ms: 0.457291
+  type: 'test'
+  ...
+# {"scenarios":8,"actions":["RESERVED_MOCK","REJECT","REJECT","REJECT","RESERVED_MOCK","REJECT","REJECT","REJECT"],"rerun":true,"negativeRoutes":3}
+# Subtest: interactive loopback endpoint executes every fixture on demand
+ok 11 - interactive loopback endpoint executes every fixture on demand
+  ---
+  duration_ms: 44.375041
+  type: 'test'
+  ...
+# Subtest: identical block identity required
+ok 12 - identical block identity required
+  ---
+  duration_ms: 0.475459
+  type: 'test'
+  ...
+# Subtest: read-only and malformed response fail closed
+ok 13 - read-only and malformed response fail closed
+  ---
+  duration_ms: 0.43225
+  type: 'test'
+  ...
+# Subtest: separate-report format preserves signature baseline but rejects bound wrong feeds and prices
+ok 14 - separate-report format preserves signature baseline but rejects bound wrong feeds and prices
+  ---
+  duration_ms: 3.929
+  type: 'test'
+  ...
+# Subtest: separate seller process signs independently and buyer rejects mismatched reports
+ok 15 - separate seller process signs independently and buyer rejects mismatched reports
+  ---
+  duration_ms: 46.896958
+  type: 'test'
+  ...
+# [{"kind":"valid","signedFreshBaseline":"PROPOSE","guarded":"RESERVED_MOCK"},{"kind":"seller-signed false datum","signedFreshBaseline":"PROPOSE","guarded":"REJECT"},{"kind":"stale reference","signedFreshBaseline":"PROPOSE","guarded":"REJECT"}]
+# Subtest: valid signature and independent data reserve mock budget
+ok 16 - valid signature and independent data reserve mock budget
+  ---
+  duration_ms: 1.401541
+  type: 'test'
+  ...
+# Subtest: signed wrong data, stale reference, wrong payee rejected
+ok 17 - signed wrong data, stale reference, wrong payee rejected
+  ---
+  duration_ms: 0.320417
+  type: 'test'
+  ...
+# Subtest: forged signature and price tamper rejected
+ok 18 - forged signature and price tamper rejected
+  ---
+  duration_ms: 0.298541
+  type: 'test'
+  ...
+# Subtest: persistent reservation, duplicate and cumulative budget across restart
+ok 19 - persistent reservation, duplicate and cumulative budget across restart
+  ---
+  duration_ms: 3.524834
+  type: 'test'
+  ...
+# Subtest: same input comparison with strong signed-freshness baseline
+ok 20 - same input comparison with strong signed-freshness baseline
+  ---
+  duration_ms: 2.11275
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 140.743459
