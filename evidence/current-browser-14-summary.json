@@ -1,0 +1,155 @@
+{
+  "browser": "Chrome CDP",
+  "desktopAndMobileLayout": true,
+  "status": "Completed read/local workflow · b24b88fd-af40-4b1a-b632-0af1a8df3729",
+  "summary": "correct: RESERVED_MOCK | wrong-feed: REJECT | wrong-value: REJECT | Mock reservation only.",
+  "proof": {
+    "runId": "b24b88fd-af40-4b1a-b632-0af1a8df3729",
+    "at": "2026-12-02T04:58:51.352Z",
+    "mode": "CURRENT_READ_OR_LOCAL_WORKFLOW_NO_REAL_PAYMENT_OR_TRADE",
+    "result": {
+      "mode": "AI INTENT + LIVE HSK READ + MOCK RESERVATION",
+      "request": "inspect USDC/USD",
+      "choice": {
+        "raw": "USDC\n",
+        "model": "gemma3:4b"
+      },
+      "symbol": "USDC",
+      "block": "0x1d7ce04",
+      "hash": "0xf46d800937ba00776b617226e581b4f6ed57826798446eb724a5b2b44657ec7b",
+      "buyerPid": 96143,
+      "sellerPid": 96236,
+      "results": [
+        {
+          "feed": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56",
+          "kind": "correct",
+          "baseline": true,
+          "decision": {
+            "action": "RESERVED_MOCK",
+            "mode": "SIMULATION",
+            "orderId": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56-correct",
+            "priceMinor": 2,
+            "execution": "NO_HSP_CALL"
+          },
+          "order": {
+            "id": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56-correct",
+            "source": "seller-rpc",
+            "payee": "mock-seller",
+            "currency": "MOCK",
+            "referenceSource": "reference-rpc",
+            "maxAge": 86400,
+            "minBlock": 30920196,
+            "maxPriceMinor": 2,
+            "feed": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56",
+            "chain": 177,
+            "block": 30920196
+          },
+          "reference": {
+            "source": "reference-rpc",
+            "at": 1796112003,
+            "block": 30920196,
+            "feed": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56",
+            "chain": 177,
+            "answer": "99973163"
+          },
+          "report": {
+            "orderId": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56-correct",
+            "source": "seller-rpc",
+            "payee": "mock-seller",
+            "currency": "MOCK",
+            "priceMinor": 2,
+            "observedAt": 1796112003,
+            "block": 30920196,
+            "data": "[\"0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56\",177,30920196,\"99973163\"]",
+            "signature": "Jgm5gBsSSn0Twtj4MQZAFlm+mIX3a/nVyUp3KLTjLQvmIC5dAFOUecZoPwL0i9cqMw2EorROGux4/l9IZtMmDw=="
+          }
+        },
+        {
+          "feed": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56",
+          "kind": "wrong-feed",
+          "baseline": true,
+          "decision": {
+            "action": "REJECT",
+            "reason": "request-binding",
+            "mode": "SIMULATION"
+          },
+          "order": {
+            "id": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56-wrong-feed",
+            "source": "seller-rpc",
+            "payee": "mock-seller",
+            "currency": "MOCK",
+            "referenceSource": "reference-rpc",
+            "maxAge": 86400,
+            "minBlock": 30920196,
+            "maxPriceMinor": 2,
+            "feed": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56",
+            "chain": 177,
+            "block": 30920196
+          },
+          "reference": {
+            "source": "reference-rpc",
+            "at": 1796112003,
+            "block": 30920196,
+            "feed": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56",
+            "chain": 177,
+            "answer": "99973163"
+          },
+          "report": {
+            "orderId": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56-wrong-feed",
+            "source": "seller-rpc",
+            "payee": "mock-seller",
+            "currency": "MOCK",
+            "priceMinor": 2,
+            "observedAt": 1796112003,
+            "block": 30920196,
+            "data": "[\"0x86CE42c1b714149Dc3A7b17169EF67b5F78A224b\",177,30920196,\"99973163\"]",
+            "signature": "7iM8w45SzXJQR+app3BEXmasJ8dBU9Su5EzxHnNLBGt3y/wfy4ZkbQfZVjCgvobap92QXupQD3M5cjyIhWPfDA=="
+          }
+        },
+        {
+          "feed": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56",
+          "kind": "wrong-value",
+          "baseline": true,
+          "decision": {
+            "action": "REJECT",
+            "reason": "independent-check",
+            "mode": "SIMULATION"
+          },
+          "order": {
+            "id": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56-wrong-value",
+            "source": "seller-rpc",
+            "payee": "mock-seller",
+            "currency": "MOCK",
+            "referenceSource": "reference-rpc",
+            "maxAge": 86400,
+            "minBlock": 30920196,
+            "maxPriceMinor": 2,
+            "feed": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56",
+            "chain": 177,
+            "block": 30920196
+          },
+          "reference": {
+            "source": "reference-rpc",
+            "at": 1796112003,
+            "block": 30920196,
+            "feed": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56",
+            "chain": 177,
+            "answer": "99973163"
+          },
+          "report": {
+            "orderId": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56-wrong-value",
+            "source": "seller-rpc",
+            "payee": "mock-seller",
+            "currency": "MOCK",
+            "priceMinor": 2,
+            "observedAt": 1796112003,
+            "block": 30920196,
+            "data": "[\"0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56\",177,30920196,\"99973164\"]",
+            "signature": "MSLZl1V4BnJN/ExlfSTctz+nw907LllCLVJnh+rJroJr1mnabXp0+pJ1en6m5AWj06OpJ/I4VbC0yYYqH3scAw=="
+          }
+        }
+      ],
+      "limit": "Explicit user intent must match model output; seller uses fixture key and separate RPC process, not independent AI. No HSP or payment."
+    }
+  }
+}
