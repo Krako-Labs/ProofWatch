@@ -28,3 +28,7 @@ Added bound-live.mjs, regression test, actual execution evidence. No actual trad
 - 10:00: separate buyer/seller process, synthetic fixture data and mock reservation only.
 
 - 11:00: Separate seller process reads public HSK RPC; buyer reads a second RPC and verifies identical block; signed fixture reports, mock reservation only. See evidence/tests-11.log.
+
+## 12:00 AI diagnostic checkpoint
+
+Local inference selects bounded fixture scenario; output enum checked, unknown rejected. See evidence/ai-12.json and tests-12.log. No AI authorization or live wallet/settlement.

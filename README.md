@@ -35,3 +35,7 @@ Run `node seller-process.mjs`. Separate local seller process generates fixture r
 ### 12/2 11:00 KST — local integration
 
 Separate seller process reads public HSK RPC; buyer reads a second RPC and verifies identical block; signed fixture reports, mock reservation only. Run `node rpc-seller-buyer.mjs`.
+
+## Local AI scenario inspection (12:00 KST)
+
+Run `node ai-inspect.mjs` with the existing local Ollama gemma3:4b model. The model selects a predefined diagnostic, not a transaction, payment, or device command. Deterministic fixture guards remain authoritative. Evidence: evidence/ai-12.json. Common small local inference adapter; separate scenario logic. Not live autonomous execution.
