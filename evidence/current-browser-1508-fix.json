@@ -1,0 +1,25 @@
+{
+  "browser": "Chrome CDP",
+  "desktopAndMobileLayout": true,
+  "status": "Completed read/local workflow · 99ddc3be-103e-4748-afb7-4fc37c1b6554",
+  "summary": "HOLD_SELLER | No payment.",
+  "proof": {
+    "runId": "99ddc3be-103e-4748-afb7-4fc37c1b6554",
+    "at": "2026-12-02T06:11:59.650Z",
+    "mode": "CURRENT_READ_OR_LOCAL_WORKFLOW_NO_REAL_PAYMENT_OR_TRADE",
+    "result": {
+      "request": "inspect USDC/USD",
+      "choice": {
+        "raw": "USDC\n",
+        "model": "gemma3:4b"
+      },
+      "sellerChoice": {
+        "model": "gemma3:4b",
+        "raw": "{ \"symbol\": \"HSK\" }"
+      },
+      "sellerPid": 3644,
+      "status": "HOLD_SELLER",
+      "execution": "NONE"
+    }
+  }
+}
