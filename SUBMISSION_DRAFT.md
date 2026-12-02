@@ -10,13 +10,15 @@ Verify an ordered data report before proposing payment.
 - [Run the demo](#run-the-demo)
 - [Evidence and limits](#evidence-and-limits)
 - [Video outline](#video-outline)
-- [Submission gates](#submission-gates)
+- [Remaining submission work](#remaining-submission-work)
 
 <br />
 
 ## Problem and solution
 
 Verify an ordered data report before proposing payment. The prototype shows the decision, its supporting evidence, and the reason a risky action is blocked.
+
+<br />
 
 ## Run the demo
 
@@ -27,15 +29,21 @@ node --test --test-reporter=tap *.test.mjs
 node interactive.mjs
 ```
 
-Open the printed loopback address. Local signed report scenarios. See the README for current evidence and requirements. Public network and local AI availability vary.
+Open the printed loopback address. Compare the signed-report scenarios, then use the Fixture payment lifecycle panel for success, lost-response recovery and rejected receipt cases. See the README for evidence and requirements.
+
+<br />
 
 ## Evidence and limits
 
-Historical HSP QA schema read and actual HSK testnet token metadata diagnostics in Chrome on Dec 3, 04:00 KST. Signed fixtures and mock reservation only; no HSP payment. See [read-only sponsor UI evidence](evidence/sponsor-ui-0400.json).
+The complete HSP purchase workflow now verifies a signed USD data offer, stores the order and approvals, checks payment preparation, preserves the gateway's signing/finalizer data and recovers uncertain submission by querying the same payment. Actual AI/HSK RPC reads and the new HSP read-only transport passed on December 3. See [purchase workflow](HSP_PURCHASE.md).
+
+Full regression: **59/59 PASS**. Chrome fixture lifecycle: **6/6 PASS** at desktop and mobile widths. The browser covers success, lost-response recovery and a rejected wrong-amount receipt. The local seller and payment responses are controlled demonstration inputs. No live order, wallet signature or actual settlement has occurred. See [current evidence](CURRENT_STATUS.md).
 
 Private fixture preview export: [instructions](JUDGE_BUNDLE.md). No public deployment.
 
 Separate read-only chain data, synthetic inputs, actual local work, and settlement evidence. The event-authored presentation and transport patterns are shared across the four builds and must be disclosed; shared-helper eligibility remains subject to organizer rules. No copied prior winner implementation is claimed.
+
+<br />
 
 ## Video outline
 
@@ -45,7 +53,11 @@ Separate read-only chain data, synthetic inputs, actual local work, and settleme
 
 Use a recording of the running app. Do not depict a mock receipt as a real payment.
 
-## Submission gates
+<br />
+
+## Remaining submission work
+
+The items below include internal preparation and owner approvals. They are not a verified list of mandatory fields in the event entry form. Confirm the actual form before submitting.
 
 - GitHub repository: private until owner approves public transition.
 - Demo URL and video URL: pending verification.

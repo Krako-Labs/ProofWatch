@@ -1,0 +1,13 @@
+{
+  "mode": "LIVE_AI_AND_RPC_READ_WITH_LOCAL_TEST_OFFER",
+  "at": "2026-12-02T23:30:52.531Z",
+  "feed": "0x244Ce344df8837c9d938867E2Ffbf0E4B0169B56",
+  "block": 30953556,
+  "dataChain": 177,
+  "currency": "USD",
+  "priceMinor": 2,
+  "signatureAndReferenceVerified": true,
+  "hspCalls": 0,
+  "actualPayments": 0,
+  "note": "Test recipient and payer; local data-seller signature; not a commercial seller or a payment."
+}

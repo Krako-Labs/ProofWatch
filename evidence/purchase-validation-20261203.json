@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-02T23:32:49.429297+00:00",
+  "testExit": 0,
+  "browserChecks": 6,
+  "browserNoOverflow": true,
+  "diffCheckExit": 0,
+  "liveOrders": 0,
+  "walletSignatures": 0,
+  "actualPayments": 0,
+  "liveTransportRead": "evidence/hsp-purchase-readonly-20261203.json",
+  "liveDataQuoteRead": "evidence/live-usd-quote-20261203.json",
+  "scope": "Official HSP schema fixtures, operator CLI, private SQLite persistence, HTTP and Chrome walkthrough",
+  "limitations": [
+    "No actual wallet signature or HSP settlement",
+    "No external commercial seller",
+    "No public publication or final submission"
+  ]
+}

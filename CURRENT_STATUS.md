@@ -1,29 +1,54 @@
-# ProofWatch — current evidence, 2026-12-03 01:00 KST
+# ProofWatch — current evidence, December 3, 2026
 
-Check the same signed report against the requested feed and independent value evidence before a mock reservation.
+The verified data purchase workflow and operator CLI are implemented. Local protocol tests and actual read-only service checks passed. No live order, wallet signature or payment has been executed.
 
-## Reproduce
+## Navigation
 
-- `node --test --test-reporter=tap *.test.mjs`
-- `node qa-preview.mjs` (Chrome required)
-- `node preview.mjs` (loopback only)
+- [Verification](#verification) — results and raw evidence
+- [Run](#run) — reproduce the local checks
+- [Scope](#scope) — implemented behavior and limits
+- [Submission](#submission) — remaining publication and entry work
 
-Expected demonstration: Exact feed request → wrong feed same value → false signed value.
+<br />
 
-Scenario changes clear the previous visible decision and proof; response scenario ID is checked against the selected input. The preview disables scenario changes during a request. No actual transaction is authorized.
+## Verification
 
-Previously verified public HSK data reads; HSP QA connectivity/schema evidence is historical, not settlement. Current sheet match unavailable. No real HSP payment.
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Full regression | 59/59 PASS | [Raw test output](evidence/tests-purchase-20261203.tap) |
+| Chrome lifecycle scenarios | 6/6 PASS at 1200px and 390px; no horizontal overflow | [Browser results](evidence/browser-purchase-20261203.json) |
+| AI and dual HSK RPC read | PASS at 08:30:52 KST; local USD offer verified | [Read-only data evidence](evidence/live-usd-quote-20261203.json) |
+| New HSP transport | PASS at 08:32:10 KST; initialization, tool schemas and chain configuration | [Read-only HSP evidence](evidence/hsp-purchase-readonly-20261203.json) |
+| Live orders, wallet signatures, payments | 0 | [Validation scope](evidence/purchase-validation-20261203.json) |
 
-## Artifacts
+The browser renders the fixture label explicitly. See the [desktop](assets/purchase-lifecycle-1200.png) and [mobile](assets/purchase-lifecycle-390.png) captures.
 
-- [Browser test](evidence/browser-preview-0100.json)
-- [Regression test](evidence/tests-0100.tap)
-- [Actual local preview screenshot](assets/judge-preview-0100.png)
-- [Earlier browser recording](evidence/judge-2300.mp4) — internal sampled-frame capture, not final submission video
+<br />
 
-## Stage and approvals
+## Run
 
-Initial submission testnet permitted per prior official Q18. KM 13:00 records organizer confirmation: four distinct projects, two per track, independent prizes including within a track; one existing account. Selected Demo Day teams require mainnet; exact cutoff and current public rules still need verification. No guaranteed award.
+```sh
+node --test --test-reporter=tap *.test.mjs
+node interactive.mjs
+node qa-purchase-browser.mjs
+```
 
-Private repository and local preview only. No actual wallet use, funding, signing, HSP payment, mainnet deployment, public transition, or final submission authorized here. Final video filming/editing excluded per recorded 12/2 12:40 founder decision; internal proof capture only. Shared contest-authored preview pattern disclosed; shared-helper permission unresolved. No external runtime package imported by this preview, no new license grant; full license review pending.
+Use Node.js 26. Chrome is required only for the browser check. For the actual operator commands, read [HSP purchase steps](HSP_PURCHASE.md).
 
+<br />
+
+## Scope
+
+The buyer rechecks the source signature, requested feed and block, reference value and freshness. A new local seller offer binds an explicit USD price and the actual recipient. The local seller is part of the demonstration, not an independent commercial service.
+
+SQLite saves the order, approvals and payment stages. The code preserves the gateway's EIP-712 request and final mandate bytes. Lost responses recover by querying the same payment. A finalized result must match the merchant, all relevant IDs, payer, recipient, chain, token, locked amount and transaction proof. A transaction cannot finalize two purchases.
+
+The live workflow currently supports QA chain 133 with USDC/EIP-3009. Data reads can use HSK chain 177; they are distinct from the payment network. The browser exposes fixtures only. Actual payment still needs confirmed addresses, an approved price and token budget, a wallet signature and separate submission approval.
+
+<br />
+
+## Submission
+
+The repository remains private. The entry form, public demo/video links and final submission status have not been verified. Initial testnet submission and the later mainnet requirement for selected teams are separate, as recorded in the organizer guidance. See [submission draft](SUBMISSION_DRAFT.md).
+
+Shared contest-authored transport and presentation code is disclosed. Shared-helper eligibility and license selection remain entry review items. Final video production remains outside this development task under the recorded founder direction.

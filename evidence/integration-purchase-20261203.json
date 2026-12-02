@@ -1,0 +1,34 @@
+{
+  "at": "2026-12-02T23:37:59.263515+00:00",
+  "project": "ProofWatch",
+  "review": "Root integration review plus delegated independent review; no unresolved blocking finding in reviewed scope",
+  "tests": {
+    "full": 59,
+    "failed": 0
+  },
+  "browser": {
+    "checks": 6,
+    "scope": "fixture purchase lifecycle"
+  },
+  "gstack": {
+    "log": "evidence/gstack-purchase-20261203.log",
+    "scope": "Installed gate-diff inventory only; eligible=0, inspected=0. Not complete QC or execution evidence. Later changes are documentation and this evidence record only."
+  },
+  "realHspOrders": 0,
+  "walletSignatures": 0,
+  "actualPayments": 0,
+  "gitDiffCheck": 0,
+  "moduleSha256": {
+    "hsp-purchase-fixture.mjs": "7f556cb21b8a947cb2fba1209da780d254f6e824e4ab4856b38df6555efe5445",
+    "hsp-purchase.mjs": "02e42eccb637cc6daa8f4635d330d740c976acd501f0250a6fa9267aa6bfa3e8",
+    "hsp-purchase.test.mjs": "7503a94343dd433b517d6db3052a8b29fc55cc0ad044270af61efe3d4e9de73d",
+    "intent-purchase.mjs": "428119a5e4b0971e1f6120305605fd26cceb9460f849904ec5972dca982b4b08",
+    "intent-purchase.test.mjs": "0bb2d25752187bf1d9b8a2ef07da5b645f63d0e188f4bc7eedb65ac7c2020be2",
+    "purchase-demo.mjs": "7741875896fb94d47584d827b71d2c8834ba0630677f5e8410ff05f12246e76f",
+    "purchase-operator.mjs": "873ccca64114f3b94f739b337d2167d3549a70b02d69448f433e091b95f153fe",
+    "purchase-operator.test.mjs": "54febb69a0084367dede4920549276e7a674a116ab44cb175ac29fb247173d84",
+    "purchase-quote.mjs": "a94ef19fe69d84be512efb45e72cfe2e8de9f6cfe848b940f9b2b884bdeac833",
+    "purchase-ui.test.mjs": "d7b8a2267f151ef02d65edb6b89e5bed40030ae8d5cfb19ff5c33cf01e380c36",
+    "qa-purchase-browser.mjs": "140e173681d055bd2519e79558a99858378f9f014dcfbf60412c600eee962a83"
+  }
+}

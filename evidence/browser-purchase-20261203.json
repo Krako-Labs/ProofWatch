@@ -1,0 +1,197 @@
+{
+  "browser": "Chrome CDP",
+  "checks": [
+    {
+      "width": 1200,
+      "status": "FINALIZED · 1 submission · FIXTURE ONLY · NO REAL PAYMENT",
+      "scenario": "success",
+      "result": {
+        "state": "FINALIZED",
+        "payment": "FIXTURE_FINALIZED",
+        "receiptRejected": false,
+        "submitCalls": 1
+      },
+      "mode": "FIXTURE_HSP_LIFECYCLE",
+      "history": [
+        {
+          "state": "AWAITING_SUBMISSION_APPROVAL",
+          "payment": "NOT_EXECUTED"
+        },
+        {
+          "state": "AWAITING_PAYMENT_QUERY",
+          "payment": "UNCONFIRMED"
+        },
+        {
+          "state": "PAYMENT_SAFE",
+          "payment": "UNCONFIRMED"
+        },
+        {
+          "state": "FINALIZED",
+          "payment": "FIXTURE_FINALIZED"
+        }
+      ],
+      "realPayment": "NOT_EXECUTED",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "status": "FINALIZED · 1 submission · FIXTURE ONLY · NO REAL PAYMENT",
+      "scenario": "lost-response",
+      "result": {
+        "state": "FINALIZED",
+        "payment": "FIXTURE_FINALIZED",
+        "receiptRejected": false,
+        "submitCalls": 1
+      },
+      "mode": "FIXTURE_HSP_LIFECYCLE",
+      "history": [
+        {
+          "state": "AWAITING_SUBMISSION_APPROVAL",
+          "payment": "NOT_EXECUTED"
+        },
+        {
+          "state": "SUBMISSION_UNKNOWN",
+          "payment": "UNCONFIRMED"
+        },
+        {
+          "state": "PAYMENT_TIMEOUT",
+          "payment": "UNCONFIRMED"
+        },
+        {
+          "state": "FINALIZED",
+          "payment": "FIXTURE_FINALIZED"
+        }
+      ],
+      "realPayment": "NOT_EXECUTED",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "status": "PAYMENT_SAFE · Receipt rejected · 1 submission · FIXTURE ONLY · NO REAL PAYMENT",
+      "scenario": "wrong-receipt",
+      "result": {
+        "state": "PAYMENT_SAFE",
+        "payment": "UNCONFIRMED",
+        "receiptRejected": true,
+        "submitCalls": 1
+      },
+      "mode": "FIXTURE_HSP_LIFECYCLE",
+      "history": [
+        {
+          "state": "AWAITING_SUBMISSION_APPROVAL",
+          "payment": "NOT_EXECUTED"
+        },
+        {
+          "state": "AWAITING_PAYMENT_QUERY",
+          "payment": "UNCONFIRMED"
+        },
+        {
+          "state": "PAYMENT_SAFE",
+          "payment": "UNCONFIRMED"
+        },
+        {
+          "state": "PAYMENT_SAFE",
+          "payment": "UNCONFIRMED"
+        }
+      ],
+      "realPayment": "NOT_EXECUTED",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "status": "FINALIZED · 1 submission · FIXTURE ONLY · NO REAL PAYMENT",
+      "scenario": "success",
+      "result": {
+        "state": "FINALIZED",
+        "payment": "FIXTURE_FINALIZED",
+        "receiptRejected": false,
+        "submitCalls": 1
+      },
+      "mode": "FIXTURE_HSP_LIFECYCLE",
+      "history": [
+        {
+          "state": "AWAITING_SUBMISSION_APPROVAL",
+          "payment": "NOT_EXECUTED"
+        },
+        {
+          "state": "AWAITING_PAYMENT_QUERY",
+          "payment": "UNCONFIRMED"
+        },
+        {
+          "state": "PAYMENT_SAFE",
+          "payment": "UNCONFIRMED"
+        },
+        {
+          "state": "FINALIZED",
+          "payment": "FIXTURE_FINALIZED"
+        }
+      ],
+      "realPayment": "NOT_EXECUTED",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "status": "FINALIZED · 1 submission · FIXTURE ONLY · NO REAL PAYMENT",
+      "scenario": "lost-response",
+      "result": {
+        "state": "FINALIZED",
+        "payment": "FIXTURE_FINALIZED",
+        "receiptRejected": false,
+        "submitCalls": 1
+      },
+      "mode": "FIXTURE_HSP_LIFECYCLE",
+      "history": [
+        {
+          "state": "AWAITING_SUBMISSION_APPROVAL",
+          "payment": "NOT_EXECUTED"
+        },
+        {
+          "state": "SUBMISSION_UNKNOWN",
+          "payment": "UNCONFIRMED"
+        },
+        {
+          "state": "PAYMENT_TIMEOUT",
+          "payment": "UNCONFIRMED"
+        },
+        {
+          "state": "FINALIZED",
+          "payment": "FIXTURE_FINALIZED"
+        }
+      ],
+      "realPayment": "NOT_EXECUTED",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "status": "PAYMENT_SAFE · Receipt rejected · 1 submission · FIXTURE ONLY · NO REAL PAYMENT",
+      "scenario": "wrong-receipt",
+      "result": {
+        "state": "PAYMENT_SAFE",
+        "payment": "UNCONFIRMED",
+        "receiptRejected": true,
+        "submitCalls": 1
+      },
+      "mode": "FIXTURE_HSP_LIFECYCLE",
+      "history": [
+        {
+          "state": "AWAITING_SUBMISSION_APPROVAL",
+          "payment": "NOT_EXECUTED"
+        },
+        {
+          "state": "AWAITING_PAYMENT_QUERY",
+          "payment": "UNCONFIRMED"
+        },
+        {
+          "state": "PAYMENT_SAFE",
+          "payment": "UNCONFIRMED"
+        },
+        {
+          "state": "PAYMENT_SAFE",
+          "payment": "UNCONFIRMED"
+        }
+      ],
+      "realPayment": "NOT_EXECUTED",
+      "overflow": false
+    }
+  ]
+}

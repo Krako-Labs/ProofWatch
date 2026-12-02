@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-02T23:32:10.529Z",
+  "mode": "LIVE_HSP_QA",
+  "connectivity": "PASS",
+  "operations": [
+    "initialize",
+    "notifications/initialized",
+    "tools/list",
+    "get_chain_config"
+  ],
+  "orders": 0,
+  "signatures": 0,
+  "payments": 0
+}

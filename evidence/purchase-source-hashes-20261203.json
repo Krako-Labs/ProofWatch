@@ -1,0 +1,13 @@
+{
+  "hsp-purchase.mjs": "02e42eccb637cc6daa8f4635d330d740c976acd501f0250a6fa9267aa6bfa3e8",
+  "hsp-purchase-fixture.mjs": "7f556cb21b8a947cb2fba1209da780d254f6e824e4ab4856b38df6555efe5445",
+  "hsp-purchase.test.mjs": "7503a94343dd433b517d6db3052a8b29fc55cc0ad044270af61efe3d4e9de73d",
+  "purchase-quote.mjs": "a94ef19fe69d84be512efb45e72cfe2e8de9f6cfe848b940f9b2b884bdeac833",
+  "purchase-operator.mjs": "873ccca64114f3b94f739b337d2167d3549a70b02d69448f433e091b95f153fe",
+  "purchase-operator.test.mjs": "54febb69a0084367dede4920549276e7a674a116ab44cb175ac29fb247173d84",
+  "purchase-demo.mjs": "7741875896fb94d47584d827b71d2c8834ba0630677f5e8410ff05f12246e76f",
+  "purchase-ui.test.mjs": "d7b8a2267f151ef02d65edb6b89e5bed40030ae8d5cfb19ff5c33cf01e380c36",
+  "qa-purchase-browser.mjs": "140e173681d055bd2519e79558a99858378f9f014dcfbf60412c600eee962a83",
+  "interactive.mjs": "6b38e20ca8997ab9ff665aa33ac488eae33e991a8f4ab399793ae9ad2313d442",
+  "intent-purchase.mjs": "428119a5e4b0971e1f6120305605fd26cceb9460f849904ec5972dca982b4b08"
+}

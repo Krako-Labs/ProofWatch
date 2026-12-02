@@ -1,20 +1,62 @@
 # ProofWatch
 
-Check the same signed report against the requested feed and independent value evidence before a mock reservation.
+Verify a requested data report, then purchase it through a durable HSP workflow.
 
 HSK Chain Horizon Hackathon Seoul 2026 · Payments · Team Krako.
 
-**Start here:** Node.js 26, `node preview.mjs` → open the printed loopback URL. This is a fixture-only preview that runs real local project code, not a live transaction. Previously verified public HSK data reads; HSP QA connectivity/schema evidence is historical, not settlement. Current sheet match unavailable. No real HSP payment.
+## Navigation
 
-- [Judge preview](PREVIEW.md) — isolated scenario execution
-- [Submission preparation](SUBMISSION_DRAFT.md) — entry draft, evidence limits and approval gates
-- [Current evidence](CURRENT_STATUS.md) — reproducible checks and current blockers
-- [Private preview export](JUDGE_BUNDLE.md) — portable allowlisted fixture candidate
+- [Current implementation](#current-implementation) — implemented behavior and verification
+- [Run the demo](#run-the-demo) — local commands
+- [HSP purchase steps](HSP_PURCHASE.md) — complete operator flow and recovery
+- [Submission preparation](SUBMISSION_DRAFT.md) — entry text, evidence and remaining work
+- [Judge preview](PREVIEW.md) — isolated fixture scenarios
+- [Private preview export](JUDGE_BUNDLE.md) — portable fixture candidate
 
 <br />
 
-## Development history (dated checkpoints)
+## Current implementation
 
+The buyer checks the seller signature, requested feed and block, reference value, freshness, signed USD price and recipient. The purchase workflow then stores each HSP stage, checks the returned payment terms and recovers uncertain responses by querying the same payment.
+
+The operator CLI covers the complete order, signing handoff, finalization and submission sequence. A separate approval binds each recipient, payer, signing request and submission. The browser shows a clearly labeled fixture walkthrough.
+
+- **59/59 regression tests passed**, including the operator CLI and recovery paths.
+- **6/6 Chrome checks passed** at 1200px and 390px.
+- Actual AI/HSK RPC reads and a fresh HSP read-only connection passed on December 3.
+- Actual HSP orders, wallet signatures and payments remain unexecuted.
+
+See [current results and raw evidence](CURRENT_STATUS.md).
+
+<br />
+
+## Run the demo
+
+Use Node.js 26 from the repository root:
+
+```sh
+node --test --test-reporter=tap *.test.mjs
+node interactive.mjs
+```
+
+Open the printed loopback URL and use **Fixture payment lifecycle**. The successful, lost-response and rejected-receipt scenarios execute the actual local state machine with simulated payment responses. For an isolated judge preview, run `node preview.mjs`.
+
+For the real operator sequence, read [HSP purchase steps](HSP_PURCHASE.md). Confirmed addresses, a token budget and wallet approvals are required before any payment.
+
+<br />
+
+## Submission status
+
+The code and local demos support a prototype submission. The exact entry form, judge-accessible links and final entry status remain unverified. The repository is private. No actual settlement, public deployment or contest submission is claimed.
+
+The local seller is part of this controlled demonstration. It is not an independently operated commercial data provider. Shared contest-authored protocol and presentation code is disclosed in the submission draft.
+
+<br />
+
+<details>
+<summary>Dated development checkpoints</summary>
+
+These entries describe earlier states. The current implementation and evidence above supersede old blockers and feature limits.
 
 Buyer checks data authenticity against an explicit trusted seller key and order freshness before proposing payment.
 
@@ -22,7 +64,7 @@ HSK Seoul 2026, Track 2 Payments. Local decision spike only: not a production se
 
 ## Interactive local demo (December 2)
 
-Run `node interactive.mjs` and open the loopback URL printed in your terminal. Select a scenario and press **Run scenario**. The server runs the existing local workflow again on every request; the result is not a prerecorded HTML snapshot. Inputs are controlled fixtures, not wallet or live transaction inputs. ActionPay reads local filesystem capacity only. No HSP, actual payment, wallet, AI inference or deployment is claimed by this demo.
+Run `node interactive.mjs` and open the loopback URL printed in your terminal. Select a scenario and press **Run scenario**. The server runs the existing local workflow again on every request; the result is not a prerecorded HTML snapshot. Inputs are controlled fixtures, not wallet or live transaction inputs. No HSP, actual payment, wallet, AI inference or deployment is claimed by this demo.
 
 Run the full local suite with `node --test --test-reporter=tap *.test.mjs`. Prior live-read evidence is under `evidence/`; its observations are timestamped, not current live prices. The four contest projects use a common contest-authored presentation and loopback transport pattern; business logic and test scenarios are separate. Eligibility of common helper code remains to be confirmed.
 
@@ -32,7 +74,7 @@ Exact feed/chain/block request binding in seller-signed report plus independent 
 
 ## Additional interactive proof cases
 
-Run the loopback demo with `node interactive.mjs`. The new scenarios exercise the latest proof module through the actual HTTP endpoint, not prerecorded outcomes. All trading inputs here are synthetic; no wallet or transaction. Payment examples use local mock receipts or signed fixtures, not HSP. ActionPay reads only the fixed contest artifact and each scenario uses an isolated order. See `evidence/browser-07.json` and `evidence/tests-07.log`.
+Run the loopback demo with `node interactive.mjs`. The new scenarios exercise the latest proof module through the actual HTTP endpoint, not prerecorded outcomes. All trading inputs here are synthetic; no wallet or transaction. Payment examples use local mock receipts or signed fixtures, not HSP. See `evidence/browser-07.json` and `evidence/tests-07.log`.
 
 ## Reproduce the browser proof (December 2, 08:00)
 
@@ -95,7 +137,7 @@ Reject future QA configuration, invalid clock, and ambiguous token configuration
 
 See [submission draft and video outline](SUBMISSION_DRAFT.md). Initial submission testnet and later mainnet requirements are separate. No actual transaction or payment is claimed.
 
-HSP read-only schema validation rejects duplicate names and malformed required fields. Current live QA access is held pending approval-sheet reconciliation.
+HSP read-only schema validation rejects duplicate names and malformed required fields. At this historical checkpoint, QA access was held for approval-sheet reconciliation. That hold was resolved on December 3 at 08:12 KST.
 
 
 ## 22:00 KST checkpoint
@@ -113,3 +155,5 @@ Run `node interactive.mjs` and select the scenarios shown in the recorded walkth
 ## Isolated judge preview
 
 Run `node preview.mjs` for a fixture-only, loopback demo with operator routes removed. See [preview architecture and limits](PREVIEW.md). No external deployment or settlement is claimed.
+
+</details>
