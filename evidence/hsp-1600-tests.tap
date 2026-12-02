@@ -1,0 +1,174 @@
+TAP version 13
+# Subtest: model selection is a closed enum and never a command
+ok 1 - model selection is a closed enum and never a command
+  ---
+  duration_ms: 20.02825
+  type: 'test'
+  ...
+# Subtest: same fresh observations reject signed wrong feed and wrong value
+ok 2 - same fresh observations reject signed wrong feed and wrong value
+  ---
+  duration_ms: 3.695833
+  type: 'test'
+  ...
+# Subtest: valid signed order proposes payment only
+ok 3 - valid signed order proposes payment only
+  ---
+  duration_ms: 1.105833
+  type: 'test'
+  ...
+# Subtest: stale or future block time blocked
+ok 4 - stale or future block time blocked
+  ---
+  duration_ms: 0.171958
+  type: 'test'
+  ...
+# Subtest: old block blocked
+ok 5 - old block blocked
+  ---
+  duration_ms: 0.106833
+  type: 'test'
+  ...
+# Subtest: wrong source/order or overprice blocked
+ok 6 - wrong source/order or overprice blocked
+  ---
+  duration_ms: 0.186959
+  type: 'test'
+  ...
+# Subtest: tampered data blocked
+ok 7 - tampered data blocked
+  ---
+  duration_ms: 0.209875
+  type: 'test'
+  ...
+# Subtest: current endpoint reruns, rejects concurrent/cross-origin calls and fails closed
+ok 8 - current endpoint reruns, rejects concurrent/cross-origin calls and fails closed
+  ---
+  duration_ms: 55.943041
+  type: 'test'
+  ...
+# Subtest: judge demo cases execute the real local workflow
+ok 9 - judge demo cases execute the real local workflow
+  ---
+  duration_ms: 8.061792
+  type: 'test'
+  ...
+# Subtest: signed and fresh is insufficient for exact feed request
+ok 10 - signed and fresh is insufficient for exact feed request
+  ---
+  duration_ms: 5.253042
+  type: 'test'
+  ...
+# Subtest: verified config never means paid
+ok 11 - verified config never means paid
+  ---
+  duration_ms: 0.854167
+  type: 'test'
+  ...
+# Subtest: read-only transport sends exactly four protocol operations, no wallet/order/payment
+ok 12 - read-only transport sends exactly four protocol operations, no wallet/order/payment
+  ---
+  duration_ms: 19.660334
+  type: 'test'
+  ...
+# Subtest: HTTP rejection never becomes readiness
+ok 13 - HTTP rejection never becomes readiness
+  ---
+  duration_ms: 0.34075
+  type: 'test'
+  ...
+# Subtest: intent must be explicit and model output exactly match
+ok 14 - intent must be explicit and model output exactly match
+  ---
+  duration_ms: 0.476041
+  type: 'test'
+  ...
+# Subtest: seller inference cannot substitute a feed or add commands
+ok 15 - seller inference cannot substitute a feed or add commands
+  ---
+  duration_ms: 0.074583
+  type: 'test'
+  ...
+# Subtest: strict seller schema disallows extra keys and unknown feed
+ok 16 - strict seller schema disallows extra keys and unknown feed
+  ---
+  duration_ms: 0.527834
+  type: 'test'
+  ...
+# Subtest: seller offer cannot replace order-bound symbol or authorize payment
+ok 17 - seller offer cannot replace order-bound symbol or authorize payment
+  ---
+  duration_ms: 0.074208
+  type: 'test'
+  ...
+# {"scenarios":8,"actions":["RESERVED_MOCK","REJECT","REJECT","REJECT","RESERVED_MOCK","REJECT","REJECT","REJECT"],"rerun":true,"negativeRoutes":3}
+# Subtest: interactive loopback endpoint executes every fixture on demand
+ok 18 - interactive loopback endpoint executes every fixture on demand
+  ---
+  duration_ms: 41.417125
+  type: 'test'
+  ...
+# Subtest: identical block identity required
+ok 19 - identical block identity required
+  ---
+  duration_ms: 0.411083
+  type: 'test'
+  ...
+# Subtest: read-only and malformed response fail closed
+ok 20 - read-only and malformed response fail closed
+  ---
+  duration_ms: 0.22975
+  type: 'test'
+  ...
+# Subtest: separate-report format preserves signature baseline but rejects bound wrong feeds and prices
+ok 21 - separate-report format preserves signature baseline but rejects bound wrong feeds and prices
+  ---
+  duration_ms: 4.5015
+  type: 'test'
+  ...
+# Subtest: separate seller process signs independently and buyer rejects mismatched reports
+ok 22 - separate seller process signs independently and buyer rejects mismatched reports
+  ---
+  duration_ms: 48.591166
+  type: 'test'
+  ...
+# [{"kind":"valid","signedFreshBaseline":"PROPOSE","guarded":"RESERVED_MOCK"},{"kind":"seller-signed false datum","signedFreshBaseline":"PROPOSE","guarded":"REJECT"},{"kind":"stale reference","signedFreshBaseline":"PROPOSE","guarded":"REJECT"}]
+# Subtest: valid signature and independent data reserve mock budget
+ok 23 - valid signature and independent data reserve mock budget
+  ---
+  duration_ms: 1.712042
+  type: 'test'
+  ...
+# Subtest: signed wrong data, stale reference, wrong payee rejected
+ok 24 - signed wrong data, stale reference, wrong payee rejected
+  ---
+  duration_ms: 0.353167
+  type: 'test'
+  ...
+# Subtest: forged signature and price tamper rejected
+ok 25 - forged signature and price tamper rejected
+  ---
+  duration_ms: 0.309167
+  type: 'test'
+  ...
+# Subtest: persistent reservation, duplicate and cumulative budget across restart
+ok 26 - persistent reservation, duplicate and cumulative budget across restart
+  ---
+  duration_ms: 4.788417
+  type: 'test'
+  ...
+# Subtest: same input comparison with strong signed-freshness baseline
+ok 27 - same input comparison with strong signed-freshness baseline
+  ---
+  duration_ms: 0.943792
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 207.483792
