@@ -1,0 +1,33 @@
+{
+  "browser": "Chrome CDP",
+  "desktopAndMobileLayout": true,
+  "status": "Chain 133 · block 0x22d5670 · NOT EXECUTED",
+  "summary": "USDC: TOKEN_METADATA_ONLY | USDT: BLOCKED_SPENDER_CODE_MISSING",
+  "proof": {
+    "project": "ProofWatch",
+    "mode": "PUBLIC_CHAIN_READ_HISTORICAL_HSP_CONFIG",
+    "chainId": 133,
+    "block": "0x22d5670",
+    "blockHash": "0xef50f2e0816c378be0797ddb5dc0616f99705d1ff8803dfd00b591959fab5f5a",
+    "bytes": {
+      "USDC": 1798,
+      "USDT": 11073,
+      "permit2": 0
+    },
+    "result": {
+      "USDC": {
+        "protocol": "eip3009",
+        "decimals": 6,
+        "status": "TOKEN_METADATA_ONLY"
+      },
+      "USDT": {
+        "protocol": "permit2",
+        "decimals": 6,
+        "status": "BLOCKED_SPENDER_CODE_MISSING"
+      }
+    },
+    "hspAccess": "NOT_RECHECKED",
+    "authorization": "REQUIRED",
+    "payment": "NOT_EXECUTED"
+  }
+}
