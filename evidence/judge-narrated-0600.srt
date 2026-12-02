@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:12,000
+ProofWatch checks a signed report before proposing payment. The requested feed passes and produces a mock reservation.
+
+2
+00:00:12,000 --> 00:00:24,000
+A report for the wrong feed is rejected, even when its value matches. The data identity matters.
+
+3
+00:00:24,000 --> 00:00:36,000
+A false value with a valid signature is rejected against the reference. A signature alone does not prove accuracy.
+
+4
+00:00:36,000 --> 00:00:48,000
+Now we read real HashKey testnet token metadata. This is not H S P settlement. The payment examples are local fixtures.
