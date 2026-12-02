@@ -1,5 +1,20 @@
 # ProofWatch
 
+Check the same signed report against the requested feed and independent value evidence before a mock reservation.
+
+HSK Chain Horizon Hackathon Seoul 2026 · Payments · Team Krako.
+
+**Start here:** Node.js 26, `node preview.mjs` → open the printed loopback URL. This is a fixture-only preview that runs real local project code, not a live transaction. Previously verified public HSK data reads; HSP QA connectivity/schema evidence is historical, not settlement. Current sheet match unavailable. No real HSP payment.
+
+- [Judge preview](PREVIEW.md) — isolated scenario execution
+- [Submission preparation](SUBMISSION_DRAFT.md) — entry draft, evidence limits and approval gates
+- [Current evidence](CURRENT_STATUS.md) — reproducible checks and current blockers
+
+<br />
+
+## Development history (dated checkpoints)
+
+
 Buyer checks data authenticity against an explicit trusted seller key and order freshness before proposing payment.
 
 HSK Seoul 2026, Track 2 Payments. Local decision spike only: not a production service, not live payment/trading. Run `node --test core.test.mjs`. See run card, concept comparison, capability ledger and evidence. Local signed synthetic report tests only. Source provenance beyond trusted key, real data, agents, HSP and HSK registry pending.

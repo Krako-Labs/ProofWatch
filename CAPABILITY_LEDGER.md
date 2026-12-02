@@ -51,3 +51,7 @@ Separate local seller subprocess now performs its own bounded AI inference befor
 ## 20:00 KST regression checkpoint
 
 Reject future QA configuration, invalid clock, and ambiguous token configuration; local preview only. Reproduce with node --test *.test.mjs. Evidence: evidence/tests-2000.tap. No wallet use, order, signing, submission or settlement.
+
+## 2026-12-03 01:00 current preview
+
+Scenario response binding and stale result clearing; current evidence in CURRENT_STATUS.md. Previously verified public HSK data reads; HSP QA connectivity/schema evidence is historical, not settlement. Current sheet match unavailable. No real HSP payment.
