@@ -55,3 +55,7 @@ Run `node interactive.mjs`, open the printed loopback URL, and select **Verify l
 ### Current workflow update (December 2)
 
 Separate local seller subprocess now performs its own bounded AI inference before reading a supported feed. Buyer still verifies and reserves mock only. No independent model host.
+
+## HSP QA readiness (2026-12-02)
+
+Run `node hsp-readiness.mjs` or click Check HSP QA in the local browser. This reads the official live tool schema and testnet configuration. No order, signature, or settlement. Confirm recipient, payer and exact amount separately before live payment. The contest-authored read-only MCP transport pattern is shared with the other Payments build; product workflows are separate.

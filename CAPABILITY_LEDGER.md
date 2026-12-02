@@ -44,3 +44,5 @@ POST /current-evidence uses fixed Node child command intent-purchase.mjs, single
 ## 15:08 current workflow update
 
 Separate local seller subprocess now performs its own bounded AI inference before reading a supported feed. Buyer still verifies and reserves mock only. No independent model host.
+
+- HSP QA live read-only schema and chain config adapter implemented; payment remains gated.
