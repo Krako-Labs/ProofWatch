@@ -1,0 +1,138 @@
+TAP version 13
+# Subtest: model selection is a closed enum and never a command
+ok 1 - model selection is a closed enum and never a command
+  ---
+  duration_ms: 37.204875
+  type: 'test'
+  ...
+# Subtest: same fresh observations reject signed wrong feed and wrong value
+ok 2 - same fresh observations reject signed wrong feed and wrong value
+  ---
+  duration_ms: 10.82875
+  type: 'test'
+  ...
+# Subtest: valid signed order proposes payment only
+ok 3 - valid signed order proposes payment only
+  ---
+  duration_ms: 1.678917
+  type: 'test'
+  ...
+# Subtest: stale or future block time blocked
+ok 4 - stale or future block time blocked
+  ---
+  duration_ms: 0.220167
+  type: 'test'
+  ...
+# Subtest: old block blocked
+ok 5 - old block blocked
+  ---
+  duration_ms: 0.119625
+  type: 'test'
+  ...
+# Subtest: wrong source/order or overprice blocked
+ok 6 - wrong source/order or overprice blocked
+  ---
+  duration_ms: 0.199709
+  type: 'test'
+  ...
+# Subtest: tampered data blocked
+ok 7 - tampered data blocked
+  ---
+  duration_ms: 0.216625
+  type: 'test'
+  ...
+# Subtest: current endpoint reruns, rejects concurrent/cross-origin calls and fails closed
+ok 8 - current endpoint reruns, rejects concurrent/cross-origin calls and fails closed
+  ---
+  duration_ms: 99.850875
+  type: 'test'
+  ...
+# Subtest: judge demo cases execute the real local workflow
+ok 9 - judge demo cases execute the real local workflow
+  ---
+  duration_ms: 39.303083
+  type: 'test'
+  ...
+# Subtest: signed and fresh is insufficient for exact feed request
+ok 10 - signed and fresh is insufficient for exact feed request
+  ---
+  duration_ms: 3.959792
+  type: 'test'
+  ...
+# Subtest: intent must be explicit and model output exactly match
+ok 11 - intent must be explicit and model output exactly match
+  ---
+  duration_ms: 0.465
+  type: 'test'
+  ...
+# {"scenarios":8,"actions":["RESERVED_MOCK","REJECT","REJECT","REJECT","RESERVED_MOCK","REJECT","REJECT","REJECT"],"rerun":true,"negativeRoutes":3}
+# Subtest: interactive loopback endpoint executes every fixture on demand
+ok 12 - interactive loopback endpoint executes every fixture on demand
+  ---
+  duration_ms: 92.964583
+  type: 'test'
+  ...
+# Subtest: identical block identity required
+ok 13 - identical block identity required
+  ---
+  duration_ms: 0.441583
+  type: 'test'
+  ...
+# Subtest: read-only and malformed response fail closed
+ok 14 - read-only and malformed response fail closed
+  ---
+  duration_ms: 0.229792
+  type: 'test'
+  ...
+# Subtest: separate-report format preserves signature baseline but rejects bound wrong feeds and prices
+ok 15 - separate-report format preserves signature baseline but rejects bound wrong feeds and prices
+  ---
+  duration_ms: 15.458875
+  type: 'test'
+  ...
+# Subtest: separate seller process signs independently and buyer rejects mismatched reports
+ok 16 - separate seller process signs independently and buyer rejects mismatched reports
+  ---
+  duration_ms: 220.624667
+  type: 'test'
+  ...
+# [{"kind":"valid","signedFreshBaseline":"PROPOSE","guarded":"RESERVED_MOCK"},{"kind":"seller-signed false datum","signedFreshBaseline":"PROPOSE","guarded":"REJECT"},{"kind":"stale reference","signedFreshBaseline":"PROPOSE","guarded":"REJECT"}]
+# Subtest: valid signature and independent data reserve mock budget
+ok 17 - valid signature and independent data reserve mock budget
+  ---
+  duration_ms: 32.720667
+  type: 'test'
+  ...
+# Subtest: signed wrong data, stale reference, wrong payee rejected
+ok 18 - signed wrong data, stale reference, wrong payee rejected
+  ---
+  duration_ms: 0.414417
+  type: 'test'
+  ...
+# Subtest: forged signature and price tamper rejected
+ok 19 - forged signature and price tamper rejected
+  ---
+  duration_ms: 0.313291
+  type: 'test'
+  ...
+# Subtest: persistent reservation, duplicate and cumulative budget across restart
+ok 20 - persistent reservation, duplicate and cumulative budget across restart
+  ---
+  duration_ms: 2.598083
+  type: 'test'
+  ...
+# Subtest: same input comparison with strong signed-freshness baseline
+ok 21 - same input comparison with strong signed-freshness baseline
+  ---
+  duration_ms: 1.995375
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 582.630666
