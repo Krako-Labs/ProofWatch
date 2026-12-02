@@ -1,0 +1,31 @@
+{
+  "kind": "live browser recording; sampled frames, scripted interactions, no wallet or payment",
+  "checks": [
+    {
+      "scenario": 4,
+      "action": "RESERVED_MOCK",
+      "label": "Exact feed request",
+      "runId": "b00a61d1-0f0a-4141-b122-6214cc4bc400",
+      "evidence": "Evidence: SIGNED_LOCAL_FIXTURE_NOT_HSP",
+      "overflow": false
+    },
+    {
+      "scenario": 5,
+      "action": "REJECT",
+      "label": "Wrong feed same value",
+      "runId": "86f8c7b6-7658-4e4d-9b4f-9e48d536b061",
+      "evidence": "Evidence: SIGNED_LOCAL_FIXTURE_NOT_HSP",
+      "overflow": false
+    },
+    {
+      "scenario": 7,
+      "action": "REJECT",
+      "label": "False signed value",
+      "runId": "46faf812-0584-4fd9-9f7c-770500b98ef4",
+      "evidence": "Evidence: SIGNED_LOCAL_FIXTURE_NOT_HSP",
+      "overflow": false
+    }
+  ],
+  "frames": 75,
+  "elapsedMs": 19096
+}
