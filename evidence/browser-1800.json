@@ -1,0 +1,26 @@
+{
+  "browser": "Chrome CDP",
+  "desktopAndMobileLayout": true,
+  "status": "AWAITING_RECIPIENT_CONFIRMATION · NO PAYMENT",
+  "summary": "AWAITING_RECIPIENT_CONFIRMATION · NO PAYMENT",
+  "proof": {
+    "mode": "LOCAL_CART_PREVIEW_ONLY",
+    "status": "AWAITING_RECIPIENT_CONFIRMATION",
+    "merchant": "Krako",
+    "orderId": "proofwatch-40ee2137-9baf-443d-bc35-1721408761d1",
+    "paymentRequestId": "proofwatch-40ee2137-9baf-443d-bc35-1721408761d1-pay",
+    "proofDigest": "93b52f36705506ea74070eba7988b0d4c63ffacdebf1c83e3c8fe68b90da5194",
+    "item": "Oracle data verification 93b52f36705506ea74070eba7988b0d4c63ffacdebf1c83e3c8fe68b90da5194",
+    "chainId": 133,
+    "network": "hashkey-testnet",
+    "token": "USDC",
+    "contract": "0x8FE3cB719Ee4410E236Cd6b72ab1fCDC06eF53c6",
+    "protocol": "eip3009",
+    "recipient": null,
+    "payer": null,
+    "amountUSD": null,
+    "expiresAt": "2026-12-02T09:01:49.163Z",
+    "payment": "NOT_EXECUTED",
+    "note": "Not a signed merchant mandate or live order. Local mock reservation is not settlement."
+  }
+}
