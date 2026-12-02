@@ -1,0 +1,17 @@
+{
+  "project": "ProofWatch",
+  "baseCommit": "7b6a133548a2dd632003d8283f2235088e9309a3",
+  "tests": {
+    "tests": 41,
+    "pass": 41,
+    "fail": 0
+  },
+  "fixturePortable": "PASS",
+  "bundleVerification": "PASS",
+  "priorVideoHash": "PASS",
+  "priorVideoDecode": "PASS",
+  "humanReview": "pending",
+  "publicRelease": "not authorized",
+  "settlement": "not performed",
+  "submission": "not performed"
+}
