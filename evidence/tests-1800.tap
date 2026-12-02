@@ -1,0 +1,198 @@
+TAP version 13
+# Subtest: model selection is a closed enum and never a command
+ok 1 - model selection is a closed enum and never a command
+  ---
+  duration_ms: 10.680625
+  type: 'test'
+  ...
+# Subtest: same fresh observations reject signed wrong feed and wrong value
+ok 2 - same fresh observations reject signed wrong feed and wrong value
+  ---
+  duration_ms: 6.579542
+  type: 'test'
+  ...
+# Subtest: correct local proof yields distinct unapproved preview only
+ok 3 - correct local proof yields distinct unapproved preview only
+  ---
+  duration_ms: 1.624333
+  type: 'test'
+  ...
+# Subtest: rejected data or mismatched reference cannot yield preview
+ok 4 - rejected data or mismatched reference cannot yield preview
+  ---
+  duration_ms: 0.092208
+  type: 'test'
+  ...
+# Subtest: stale config or report fails closed
+ok 5 - stale config or report fails closed
+  ---
+  duration_ms: 0.061209
+  type: 'test'
+  ...
+# Subtest: preview endpoint is local, unsigned, and fails closed
+ok 6 - preview endpoint is local, unsigned, and fails closed
+  ---
+  duration_ms: 28.79675
+  type: 'test'
+  ...
+# Subtest: valid signed order proposes payment only
+ok 7 - valid signed order proposes payment only
+  ---
+  duration_ms: 3.811917
+  type: 'test'
+  ...
+# Subtest: stale or future block time blocked
+ok 8 - stale or future block time blocked
+  ---
+  duration_ms: 0.173083
+  type: 'test'
+  ...
+# Subtest: old block blocked
+ok 9 - old block blocked
+  ---
+  duration_ms: 0.104625
+  type: 'test'
+  ...
+# Subtest: wrong source/order or overprice blocked
+ok 10 - wrong source/order or overprice blocked
+  ---
+  duration_ms: 0.183167
+  type: 'test'
+  ...
+# Subtest: tampered data blocked
+ok 11 - tampered data blocked
+  ---
+  duration_ms: 0.20425
+  type: 'test'
+  ...
+# Subtest: current endpoint reruns, rejects concurrent/cross-origin calls and fails closed
+ok 12 - current endpoint reruns, rejects concurrent/cross-origin calls and fails closed
+  ---
+  duration_ms: 55.630875
+  type: 'test'
+  ...
+# Subtest: judge demo cases execute the real local workflow
+ok 13 - judge demo cases execute the real local workflow
+  ---
+  duration_ms: 5.0595
+  type: 'test'
+  ...
+# Subtest: signed and fresh is insufficient for exact feed request
+ok 14 - signed and fresh is insufficient for exact feed request
+  ---
+  duration_ms: 7.500458
+  type: 'test'
+  ...
+# Subtest: verified config never means paid
+ok 15 - verified config never means paid
+  ---
+  duration_ms: 0.736583
+  type: 'test'
+  ...
+# Subtest: read-only transport sends exactly four protocol operations, no wallet/order/payment
+ok 16 - read-only transport sends exactly four protocol operations, no wallet/order/payment
+  ---
+  duration_ms: 20.1665
+  type: 'test'
+  ...
+# Subtest: HTTP rejection never becomes readiness
+ok 17 - HTTP rejection never becomes readiness
+  ---
+  duration_ms: 0.867916
+  type: 'test'
+  ...
+# Subtest: intent must be explicit and model output exactly match
+ok 18 - intent must be explicit and model output exactly match
+  ---
+  duration_ms: 0.477958
+  type: 'test'
+  ...
+# Subtest: seller inference cannot substitute a feed or add commands
+ok 19 - seller inference cannot substitute a feed or add commands
+  ---
+  duration_ms: 0.094292
+  type: 'test'
+  ...
+# Subtest: strict seller schema disallows extra keys and unknown feed
+ok 20 - strict seller schema disallows extra keys and unknown feed
+  ---
+  duration_ms: 0.089125
+  type: 'test'
+  ...
+# Subtest: seller offer cannot replace order-bound symbol or authorize payment
+ok 21 - seller offer cannot replace order-bound symbol or authorize payment
+  ---
+  duration_ms: 0.619875
+  type: 'test'
+  ...
+# {"scenarios":8,"actions":["RESERVED_MOCK","REJECT","REJECT","REJECT","RESERVED_MOCK","REJECT","REJECT","REJECT"],"rerun":true,"negativeRoutes":3}
+# Subtest: interactive loopback endpoint executes every fixture on demand
+ok 22 - interactive loopback endpoint executes every fixture on demand
+  ---
+  duration_ms: 55.0475
+  type: 'test'
+  ...
+# Subtest: identical block identity required
+ok 23 - identical block identity required
+  ---
+  duration_ms: 0.4195
+  type: 'test'
+  ...
+# Subtest: read-only and malformed response fail closed
+ok 24 - read-only and malformed response fail closed
+  ---
+  duration_ms: 0.234042
+  type: 'test'
+  ...
+# Subtest: separate-report format preserves signature baseline but rejects bound wrong feeds and prices
+ok 25 - separate-report format preserves signature baseline but rejects bound wrong feeds and prices
+  ---
+  duration_ms: 4.240625
+  type: 'test'
+  ...
+# Subtest: separate seller process signs independently and buyer rejects mismatched reports
+ok 26 - separate seller process signs independently and buyer rejects mismatched reports
+  ---
+  duration_ms: 46.955917
+  type: 'test'
+  ...
+# [{"kind":"valid","signedFreshBaseline":"PROPOSE","guarded":"RESERVED_MOCK"},{"kind":"seller-signed false datum","signedFreshBaseline":"PROPOSE","guarded":"REJECT"},{"kind":"stale reference","signedFreshBaseline":"PROPOSE","guarded":"REJECT"}]
+# Subtest: valid signature and independent data reserve mock budget
+ok 27 - valid signature and independent data reserve mock budget
+  ---
+  duration_ms: 1.525542
+  type: 'test'
+  ...
+# Subtest: signed wrong data, stale reference, wrong payee rejected
+ok 28 - signed wrong data, stale reference, wrong payee rejected
+  ---
+  duration_ms: 0.336333
+  type: 'test'
+  ...
+# Subtest: forged signature and price tamper rejected
+ok 29 - forged signature and price tamper rejected
+  ---
+  duration_ms: 0.500083
+  type: 'test'
+  ...
+# Subtest: persistent reservation, duplicate and cumulative budget across restart
+ok 30 - persistent reservation, duplicate and cumulative budget across restart
+  ---
+  duration_ms: 2.270708
+  type: 'test'
+  ...
+# Subtest: same input comparison with strong signed-freshness baseline
+ok 31 - same input comparison with strong signed-freshness baseline
+  ---
+  duration_ms: 1.048458
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 189.143958
