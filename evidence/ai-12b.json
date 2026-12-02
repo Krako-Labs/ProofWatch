@@ -1,0 +1,83 @@
+{
+  "mode": "LOCAL_DEMO_ONLY",
+  "results": [
+    {
+      "request": "Inspect a signed report with matching reference data.",
+      "model": "gemma3:4b",
+      "createdAt": "2026-12-02T03:04:33.07596Z",
+      "raw": "0\n",
+      "evalCount": 3,
+      "totalDurationNs": 220108792,
+      "result": {
+        "status": "INSPECTED",
+        "scenario": "Correct signed data",
+        "baseline": "PROPOSE",
+        "guarded": {
+          "action": "RESERVED_MOCK",
+          "mode": "SIMULATION",
+          "orderId": "0",
+          "priceMinor": 2,
+          "execution": "NO_HSP_CALL"
+        },
+        "execution": "LOCAL_DEMO_ONLY"
+      }
+    },
+    {
+      "request": "Inspect a signed report whose value differs from the reference.",
+      "model": "gemma3:4b",
+      "createdAt": "2026-12-02T03:04:33.265163Z",
+      "raw": "1\n",
+      "evalCount": 3,
+      "totalDurationNs": 178744250,
+      "result": {
+        "status": "INSPECTED",
+        "scenario": "Wrong signed data",
+        "baseline": "PROPOSE",
+        "guarded": {
+          "action": "REJECT",
+          "reason": "independent-check",
+          "mode": "SIMULATION"
+        },
+        "execution": "LOCAL_DEMO_ONLY"
+      }
+    },
+    {
+      "request": "Inspect an old signed report.",
+      "model": "gemma3:4b",
+      "createdAt": "2026-12-02T03:04:33.423867Z",
+      "raw": "2\n",
+      "evalCount": 3,
+      "totalDurationNs": 155210166,
+      "result": {
+        "status": "INSPECTED",
+        "scenario": "Stale signed data",
+        "baseline": "REJECT",
+        "guarded": {
+          "action": "REJECT",
+          "reason": "independent-check",
+          "mode": "SIMULATION"
+        },
+        "execution": "LOCAL_DEMO_ONLY"
+      }
+    },
+    {
+      "request": "Inspect a report whose price was changed after signing.",
+      "model": "gemma3:4b",
+      "createdAt": "2026-12-02T03:04:33.607307Z",
+      "raw": "3\n",
+      "evalCount": 3,
+      "totalDurationNs": 180269167,
+      "result": {
+        "status": "INSPECTED",
+        "scenario": "Tampered price",
+        "baseline": "REJECT",
+        "guarded": {
+          "action": "REJECT",
+          "reason": "signature",
+          "mode": "SIMULATION"
+        },
+        "execution": "LOCAL_DEMO_ONLY"
+      }
+    }
+  ]
+}
