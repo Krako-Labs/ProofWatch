@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {compareFeed} from './bound-live.mjs';import {USDC_FEED} from './hsk-read.mjs';
+test('same fresh observations reject signed wrong feed and wrong value',()=>{const r=compareFeed({feed:USDC_FEED,number:100,a:{answer:'100000000',updated:99},b:{answer:'100000000',updated:99},now:100});assert.deepEqual(r.map(x=>x.baseline),[true,true,true]);assert.deepEqual(r.map(x=>x.decision.action),['RESERVED_MOCK','REJECT','REJECT'])});

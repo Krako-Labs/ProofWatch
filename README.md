@@ -23,3 +23,7 @@ Run the loopback demo with `node interactive.mjs`. The new scenarios exercise th
 Run node qa-browser.mjs with Node 26 and Chrome (standard macOS path or CHROME_BIN). The browser checks all scenarios and verifies visible evidence mode. Actual read-only RPC comparison: evidence/live-run-03b.json; signed local fixtures and mock reservations only.
 
 The internal evidence/demo-08.mp4 is a silent edited slideshow of actual browser captures, not continuous footage or a final submission. See evidence/browser-08.json and evidence/tests-08.log. Common contest-authored UI and QA patterns are disclosed; permission for common helpers remains unconfirmed.
+
+## 09:00 checkpoint
+
+Run `node bound-live.mjs` for the bounded evidence workflow. No wallet or HSP calls. See evidence/run-09.json and stderr; observations may fail closed.
