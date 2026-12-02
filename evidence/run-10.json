@@ -1,0 +1,134 @@
+{
+  "mode": "SEPARATE LOCAL PROCESSES / SYNTHETIC DATA / MOCK RESERVATION",
+  "buyerPid": 68978,
+  "sellerPid": 68979,
+  "key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEASgX1iGn3D66A4QxKhYZNEvikQzjS2VI6qLAFZ7wsu+A=\n-----END PUBLIC KEY-----\n",
+  "results": [
+    {
+      "kind": "correct",
+      "baseline": true,
+      "decision": {
+        "action": "RESERVED_MOCK",
+        "mode": "SIMULATION",
+        "orderId": "order-0",
+        "priceMinor": 2,
+        "execution": "NO_HSP_CALL"
+      },
+      "order": {
+        "id": "order-0",
+        "source": "fixture-seller",
+        "payee": "mock-seller",
+        "currency": "MOCK",
+        "referenceSource": "buyer-fixture",
+        "maxAge": 5,
+        "minBlock": 100,
+        "maxPriceMinor": 2,
+        "feed": "USDC/USD",
+        "chain": 177,
+        "block": 100
+      },
+      "report": {
+        "orderId": "order-0",
+        "source": "fixture-seller",
+        "payee": "mock-seller",
+        "currency": "MOCK",
+        "priceMinor": 2,
+        "observedAt": 999,
+        "block": 100,
+        "data": "[\"USDC/USD\",177,100,\"1000\"]",
+        "signature": "gnCpZ1C4c/ZGg0n/EtffrcPNoSdgdOymuP47IXbbJXHjw6pi8vsyubRczupJkYW/EhCr1zodB7zOT5IRTii5Ag=="
+      },
+      "reference": {
+        "source": "buyer-fixture",
+        "at": 999,
+        "block": 100,
+        "feed": "USDC/USD",
+        "chain": 177,
+        "answer": "1000"
+      }
+    },
+    {
+      "kind": "wrong-feed",
+      "baseline": true,
+      "decision": {
+        "action": "REJECT",
+        "reason": "request-binding",
+        "mode": "SIMULATION"
+      },
+      "order": {
+        "id": "order-1",
+        "source": "fixture-seller",
+        "payee": "mock-seller",
+        "currency": "MOCK",
+        "referenceSource": "buyer-fixture",
+        "maxAge": 5,
+        "minBlock": 100,
+        "maxPriceMinor": 2,
+        "feed": "USDC/USD",
+        "chain": 177,
+        "block": 100
+      },
+      "report": {
+        "orderId": "order-1",
+        "source": "fixture-seller",
+        "payee": "mock-seller",
+        "currency": "MOCK",
+        "priceMinor": 2,
+        "observedAt": 999,
+        "block": 100,
+        "data": "[\"HSK/USD\",177,100,\"1000\"]",
+        "signature": "dS5OZZAN9Lj+5hEot8eTvSBGuqWtp8zHMrTGka0CMxFJawFAsZnzYxctISybJ+7TrUIThEnljT+ivgbXl0GtBA=="
+      },
+      "reference": {
+        "source": "buyer-fixture",
+        "at": 999,
+        "block": 100,
+        "feed": "USDC/USD",
+        "chain": 177,
+        "answer": "1000"
+      }
+    },
+    {
+      "kind": "wrong-value",
+      "baseline": true,
+      "decision": {
+        "action": "REJECT",
+        "reason": "independent-check",
+        "mode": "SIMULATION"
+      },
+      "order": {
+        "id": "order-2",
+        "source": "fixture-seller",
+        "payee": "mock-seller",
+        "currency": "MOCK",
+        "referenceSource": "buyer-fixture",
+        "maxAge": 5,
+        "minBlock": 100,
+        "maxPriceMinor": 2,
+        "feed": "USDC/USD",
+        "chain": 177,
+        "block": 100
+      },
+      "report": {
+        "orderId": "order-2",
+        "source": "fixture-seller",
+        "payee": "mock-seller",
+        "currency": "MOCK",
+        "priceMinor": 2,
+        "observedAt": 999,
+        "block": 100,
+        "data": "[\"USDC/USD\",177,100,\"1001\"]",
+        "signature": "ezsU6TovUhkh9D7bFVwtiqbNkQs6Z//vUv47Z0qv1v9lYCanjGfWrmfeOJ2/uBDeDQVy9CcqMhNHFSdFCqIICg=="
+      },
+      "reference": {
+        "source": "buyer-fixture",
+        "at": 999,
+        "block": 100,
+        "feed": "USDC/USD",
+        "chain": 177,
+        "answer": "1000"
+      }
+    }
+  ],
+  "limit": "Seller is a separate subprocess, not an autonomous model or external seller. Fixture trust key is supplied by the local harness; no HSP."
+}

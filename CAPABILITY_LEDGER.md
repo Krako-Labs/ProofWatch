@@ -24,3 +24,5 @@
 ## 09:00 checkpoint
 
 Added bound-live.mjs, regression test, actual execution evidence. No actual trade/payment or AI inference.
+
+- 10:00: separate buyer/seller process, synthetic fixture data and mock reservation only.

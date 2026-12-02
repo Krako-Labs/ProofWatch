@@ -27,3 +27,7 @@ The internal evidence/demo-08.mp4 is a silent edited slideshow of actual browser
 ## 09:00 checkpoint
 
 Run `node bound-live.mjs` for the bounded evidence workflow. No wallet or HSP calls. See evidence/run-09.json and stderr; observations may fail closed.
+
+### Separate seller process (Dec 2)
+
+Run `node seller-process.mjs`. Separate local seller process generates fixture reports; buyer checks request and reference. No HSP or autonomous model.
