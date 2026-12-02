@@ -1,0 +1,20 @@
+{
+  "project": "ProofWatch",
+  "manifest": {
+    "project": "ProofWatch",
+    "mode": "FIXTURE_ONLY",
+    "sha256": {
+      "README.md": "f332b04927aa7720046354f93deb8ac0caed89efdbec8693412c3110f9ec9118",
+      "demo-cases.mjs": "fce15c8dc1758bb23a8b6cc979c4e5f768be6a5251cb6fd1fe1b6e39e18f2a18",
+      "feed-order.mjs": "55dea52f95f28a72e85b545754856102e42bcafe1e46b9fd70d26f128362b9cf",
+      "preview.html": "da217bd96808550eb7e35a7feac2045e6595e0951417da30b8bccca742df2069",
+      "preview.mjs": "d3092b316e4595221c9b9dfb93062e7b9563646c98ef7c8ab7354ba9b38c58f6",
+      "preview.test.mjs": "02bbff8e7a02eb93d6507b9581da8401255af71541cf76dbf32c6a8caf88824b",
+      "proof-cases.mjs": "479995e4f120a5796376613f11c3a7dfeda20d9b439f779e18c7fcb5aa584be2",
+      "verify-bundle.mjs": "abe41b58d0355564aff9401ccba4e0d75ee1828dd5631621f01ca9d8cb58b613",
+      "workflow.mjs": "bc5fa2b5167f75475bc640637ba9485911cd8bf8c69c9f8092f55211eb842fae"
+    }
+  },
+  "verification": "Verified ProofWatch (9 files; fixture only)",
+  "mode": "private candidate only; temporary output removed"
+}

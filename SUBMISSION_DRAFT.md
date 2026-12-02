@@ -31,7 +31,9 @@ Open the printed loopback address. Local signed report scenarios. See the README
 
 ## Evidence and limits
 
-HSP QA schema previously read; signed fixture and mock reservation only. No actual HSP payment.
+Historical HSP QA schema read and actual HSK testnet token metadata diagnostics in Chrome on Dec 3, 04:00 KST. Signed fixtures and mock reservation only; no HSP payment. See [read-only sponsor UI evidence](evidence/sponsor-ui-0400.json).
+
+Private fixture preview export: [instructions](JUDGE_BUNDLE.md). No public deployment.
 
 Separate read-only chain data, synthetic inputs, actual local work, and settlement evidence. The event-authored presentation and transport patterns are shared across the four builds and must be disclosed; shared-helper eligibility remains subject to organizer rules. No copied prior winner implementation is claimed.
 
