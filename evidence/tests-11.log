@@ -1,0 +1,120 @@
+TAP version 13
+# Subtest: same fresh observations reject signed wrong feed and wrong value
+ok 1 - same fresh observations reject signed wrong feed and wrong value
+  ---
+  duration_ms: 4.507375
+  type: 'test'
+  ...
+# Subtest: valid signed order proposes payment only
+ok 2 - valid signed order proposes payment only
+  ---
+  duration_ms: 2.368416
+  type: 'test'
+  ...
+# Subtest: stale or future block time blocked
+ok 3 - stale or future block time blocked
+  ---
+  duration_ms: 0.18475
+  type: 'test'
+  ...
+# Subtest: old block blocked
+ok 4 - old block blocked
+  ---
+  duration_ms: 0.1085
+  type: 'test'
+  ...
+# Subtest: wrong source/order or overprice blocked
+ok 5 - wrong source/order or overprice blocked
+  ---
+  duration_ms: 0.19075
+  type: 'test'
+  ...
+# Subtest: tampered data blocked
+ok 6 - tampered data blocked
+  ---
+  duration_ms: 0.2145
+  type: 'test'
+  ...
+# Subtest: judge demo cases execute the real local workflow
+ok 7 - judge demo cases execute the real local workflow
+  ---
+  duration_ms: 5.701083
+  type: 'test'
+  ...
+# Subtest: signed and fresh is insufficient for exact feed request
+ok 8 - signed and fresh is insufficient for exact feed request
+  ---
+  duration_ms: 4.45025
+  type: 'test'
+  ...
+# {"scenarios":8,"actions":["RESERVED_MOCK","REJECT","REJECT","REJECT","RESERVED_MOCK","REJECT","REJECT","REJECT"],"rerun":true,"negativeRoutes":3}
+# Subtest: interactive loopback endpoint executes every fixture on demand
+ok 9 - interactive loopback endpoint executes every fixture on demand
+  ---
+  duration_ms: 44.855708
+  type: 'test'
+  ...
+# Subtest: identical block identity required
+ok 10 - identical block identity required
+  ---
+  duration_ms: 0.427375
+  type: 'test'
+  ...
+# Subtest: read-only and malformed response fail closed
+ok 11 - read-only and malformed response fail closed
+  ---
+  duration_ms: 0.223041
+  type: 'test'
+  ...
+# Subtest: separate-report format preserves signature baseline but rejects bound wrong feeds and prices
+ok 12 - separate-report format preserves signature baseline but rejects bound wrong feeds and prices
+  ---
+  duration_ms: 3.828625
+  type: 'test'
+  ...
+# Subtest: separate seller process signs independently and buyer rejects mismatched reports
+ok 13 - separate seller process signs independently and buyer rejects mismatched reports
+  ---
+  duration_ms: 51.137625
+  type: 'test'
+  ...
+# [{"kind":"valid","signedFreshBaseline":"PROPOSE","guarded":"RESERVED_MOCK"},{"kind":"seller-signed false datum","signedFreshBaseline":"PROPOSE","guarded":"REJECT"},{"kind":"stale reference","signedFreshBaseline":"PROPOSE","guarded":"REJECT"}]
+# Subtest: valid signature and independent data reserve mock budget
+ok 14 - valid signature and independent data reserve mock budget
+  ---
+  duration_ms: 2.050167
+  type: 'test'
+  ...
+# Subtest: signed wrong data, stale reference, wrong payee rejected
+ok 15 - signed wrong data, stale reference, wrong payee rejected
+  ---
+  duration_ms: 0.345791
+  type: 'test'
+  ...
+# Subtest: forged signature and price tamper rejected
+ok 16 - forged signature and price tamper rejected
+  ---
+  duration_ms: 0.29575
+  type: 'test'
+  ...
+# Subtest: persistent reservation, duplicate and cumulative budget across restart
+ok 17 - persistent reservation, duplicate and cumulative budget across restart
+  ---
+  duration_ms: 4.167208
+  type: 'test'
+  ...
+# Subtest: same input comparison with strong signed-freshness baseline
+ok 18 - same input comparison with strong signed-freshness baseline
+  ---
+  duration_ms: 1.037042
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 143.579708

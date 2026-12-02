@@ -26,3 +26,5 @@
 Added bound-live.mjs, regression test, actual execution evidence. No actual trade/payment or AI inference.
 
 - 10:00: separate buyer/seller process, synthetic fixture data and mock reservation only.
+
+- 11:00: Separate seller process reads public HSK RPC; buyer reads a second RPC and verifies identical block; signed fixture reports, mock reservation only. See evidence/tests-11.log.

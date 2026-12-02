@@ -31,3 +31,7 @@ Run `node bound-live.mjs` for the bounded evidence workflow. No wallet or HSP ca
 ### Separate seller process (Dec 2)
 
 Run `node seller-process.mjs`. Separate local seller process generates fixture reports; buyer checks request and reference. No HSP or autonomous model.
+
+### 12/2 11:00 KST — local integration
+
+Separate seller process reads public HSK RPC; buyer reads a second RPC and verifies identical block; signed fixture reports, mock reservation only. Run `node rpc-seller-buyer.mjs`.
