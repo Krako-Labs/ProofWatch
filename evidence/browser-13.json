@@ -1,0 +1,133 @@
+{
+  "browser": "Chrome CDP",
+  "checks": [
+    {
+      "width": 1200,
+      "action": "RESERVED_MOCK",
+      "label": "Correct signed data",
+      "runId": "7fccfed7-bbc2-418d-af80-3fb38ed3c289",
+      "evidence": "Evidence: SIGNED_LOCAL_FIXTURE_NOT_HSP",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "REJECT",
+      "label": "Wrong signed data",
+      "runId": "201820d1-0ac8-4ccf-8a10-cd683b5e082e",
+      "evidence": "Evidence: SIGNED_LOCAL_FIXTURE_NOT_HSP",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "REJECT",
+      "label": "Stale signed data",
+      "runId": "a9f3446c-b8e1-4c9b-b65c-d2d8ff7c068e",
+      "evidence": "Evidence: SIGNED_LOCAL_FIXTURE_NOT_HSP",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "REJECT",
+      "label": "Tampered price",
+      "runId": "6edc0af9-7e26-49b7-9348-1bad85f651b0",
+      "evidence": "Evidence: SIGNED_LOCAL_FIXTURE_NOT_HSP",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "RESERVED_MOCK",
+      "label": "Exact feed request",
+      "runId": "9a46764c-da6e-403e-b3b7-fedebb6e8018",
+      "evidence": "Evidence: SIGNED_LOCAL_FIXTURE_NOT_HSP",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "REJECT",
+      "label": "Wrong feed same value",
+      "runId": "267eadd9-e9c9-4dc0-99f3-b7fd510f87d8",
+      "evidence": "Evidence: SIGNED_LOCAL_FIXTURE_NOT_HSP",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "REJECT",
+      "label": "Wrong block",
+      "runId": "c11cf1f6-2f50-4378-8fd3-7536ffe4d28c",
+      "evidence": "Evidence: SIGNED_LOCAL_FIXTURE_NOT_HSP",
+      "overflow": false
+    },
+    {
+      "width": 1200,
+      "action": "REJECT",
+      "label": "False signed value",
+      "runId": "61db4e4c-e3a5-48a9-a6f8-e91ff8129f51",
+      "evidence": "Evidence: SIGNED_LOCAL_FIXTURE_NOT_HSP",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "RESERVED_MOCK",
+      "label": "Correct signed data",
+      "runId": "26882336-dee0-4bb6-833d-f62ed7ddc07a",
+      "evidence": "Evidence: SIGNED_LOCAL_FIXTURE_NOT_HSP",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "REJECT",
+      "label": "Wrong signed data",
+      "runId": "a117cae0-41cf-4462-a3a5-25e3edd73f05",
+      "evidence": "Evidence: SIGNED_LOCAL_FIXTURE_NOT_HSP",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "REJECT",
+      "label": "Stale signed data",
+      "runId": "f3659e2b-11b3-420f-bfdf-4a54861708bf",
+      "evidence": "Evidence: SIGNED_LOCAL_FIXTURE_NOT_HSP",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "REJECT",
+      "label": "Tampered price",
+      "runId": "f1e86cc2-3087-426c-9831-6ce9ba6080b2",
+      "evidence": "Evidence: SIGNED_LOCAL_FIXTURE_NOT_HSP",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "RESERVED_MOCK",
+      "label": "Exact feed request",
+      "runId": "3300f263-3764-4a1f-8ea0-25e6c9901a85",
+      "evidence": "Evidence: SIGNED_LOCAL_FIXTURE_NOT_HSP",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "REJECT",
+      "label": "Wrong feed same value",
+      "runId": "3efe857c-9497-4cf3-b389-4b7ff68edd3c",
+      "evidence": "Evidence: SIGNED_LOCAL_FIXTURE_NOT_HSP",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "REJECT",
+      "label": "Wrong block",
+      "runId": "e42ac501-c565-4816-a08e-d52c1984eaad",
+      "evidence": "Evidence: SIGNED_LOCAL_FIXTURE_NOT_HSP",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "action": "REJECT",
+      "label": "False signed value",
+      "runId": "1cde611b-1a1a-4a7b-a7a0-b854c529281d",
+      "evidence": "Evidence: SIGNED_LOCAL_FIXTURE_NOT_HSP",
+      "overflow": false
+    }
+  ]
+}
