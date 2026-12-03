@@ -4,12 +4,13 @@ Verify a requested data report, then purchase it through a durable HSP workflow.
 
 HSK Chain Horizon Hackathon Seoul 2026 · Payments · Team Krako.
 
-## Submission update - 2026-12-03 12:15 KST
+## Submission and source update - 2026-12-03 12:34 KST
 
 - **Initial submission completed:** [Build 53063](https://dorahacks.io/build/53063); saved entry and track rechecked in DoraHacks at 12:11-12:15 KST.
 - **Track:** Agent Payments & A2A Settlement (HSP: HashKey Settlement Platform).
 - **Current demo video:** https://youtu.be/s0TfNauagGA
-- Judging and selection results are not confirmed. This repository remains **PRIVATE**; judge access to the source is unresolved.
+- Judging and selection results are not confirmed.
+- **Source: PUBLIC.** Anonymous requests without authentication or cookies returned HTTP 200 for repository metadata, [README.md](README.md), and [core.mjs](core.mjs); metadata confirms public visibility.
 - Implementation evidence remains pinned to [`0bc6957`](https://github.com/Krako-Labs/ProofWatch/commit/0bc69572764e0cbe112db9da725a1b3b2d66d379). No live HSP order, wallet signature or payment has been executed.
 
 <br />
