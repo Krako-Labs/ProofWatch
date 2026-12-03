@@ -1,5 +1,8 @@
 # ProofWatch — Submission draft
 
+> **Historical preparation draft.** Initial [Build53063](https://dorahacks.io/build/53063) is submitted and the repository is public. Current source/video links are in the [README](README.md). The old private/unsubmitted/video-pending items below describe the earlier checkpoint. See [current rule-conformance checks](RULE_COMPLIANCE.md). Actual HSP settlement remains unexecuted.
+
+
 HSK Chain Horizon Hackathon Seoul 2026 · Track: Payments · Team Krako
 
 Verify an ordered data report before proposing payment.

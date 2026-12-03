@@ -15,7 +15,7 @@ export function signedPurchase(now=Date.now()){
  return {report,order,reference,sellerKey:publicKey.export({type:'spki',format:'pem'}),payTo,payer,maxTokenRaw:'25000'};
 }
 export function fixture(now=Date.now()){
- const seen=[],state={status:'payment-required',cart:null,prepared:null,mandate:null,submitError:false,createError:false,mutate:null,balanceRaw:'30000',balanceMutate:null,balanceError:false,balanceRead:null};
+ const seen=[],state={status:'payment-required',cart:null,prepared:null,mandate:null,submitError:false,createError:false,mutate:null,balanceRaw:'30000',balanceMutate:null,balanceError:false,balanceRead:null,gasFeeAdvanced:false,preparations:0};
  const call=async(name,args)=>{
   seen.push({name,args:copy(args)});
   let v;
@@ -25,13 +25,14 @@ export function fixture(now=Date.now()){
    if(state.createError)throw Error('fixture lost create response');
    v={merchant_name:'Krako',payment_request_id:state.cart.contents.payment_request.details.id,flow_id:'fixture-flow',payment_url:'https://example.invalid/fixture'};
   }else if(name==='get_order'){
-   v={payment_request_id:pid,cart_mandate_id:c.id,merchant_name:'Krako',method_data:[copy(method)],payment_amount:copy(c.payment_request.details.total.amount),status:state.status,base_fee:'0',gas_fee_configs:[{network:'hashkey-testnet',gas_fee_advanced:false}],cartmandate:{...copy(state.cart),merchant_authorization:'fixture-merchant-authorization'}};
+   v={payment_request_id:pid,cart_mandate_id:c.id,merchant_name:'Krako',method_data:[copy(method)],payment_amount:copy(c.payment_request.details.total.amount),status:state.status,base_fee:'0',gas_fee_configs:[{network:'hashkey-testnet',gas_fee_advanced:state.gasFeeAdvanced}],cartmandate:{...copy(state.cart),merchant_authorization:'fixture-merchant-authorization'}};
   }else if(name==='prepare_payment'){
-   const authorization={from:args.payer,to:method.pay_to,value:'20001',validAfter:String(Math.floor(now/1000)-1),validBefore:String(Math.floor(now/1000)+600),nonce:'0x'+'3'.repeat(64)};
+   const detailsId='fixture-details-'+(++state.preparations);
+   const authorization={from:args.payer,to:method.pay_to,value:'20001',validAfter:String(Math.floor(now/1000)-1),validBefore:String(Math.floor(now/1000)+600),nonce:'0x'+String(state.preparations).padStart(64,'0')};
    const payment_payload={x402Version:2,accepted:{scheme:'exact',network:'eip155:133',asset:method.contract_address,payTo:method.pay_to,amount:'20001',maxTimeoutSeconds:300,extra:{protocol:'eip3009'}},payload:{signature:'',authorization}};
    const fields=[['from','address'],['to','address'],['value','uint256'],['validAfter','uint256'],['validBefore','uint256'],['nonce','bytes32']];
-   const payment_mandate_contents={payment_mandate_id:pid,payment_details_id:'fixture-details',payment_details_total:{label:'Total',amount:{currency:'USD',value:'0.020001'}},payment_response:{request_id:pid,method_name:'https://www.x402.org',details:{payment_payload:Buffer.from(JSON.stringify(payment_payload)).toString('base64')}},merchant_agent:'ProofWatch',timestamp:new Date(now).toISOString()};
-   v={eip712:{domain:{name:'USD Coin',version:'2',chainId:133,verifyingContract:method.contract_address},types:{TransferWithAuthorization:fields.map(([name,type])=>({name,type}))},primaryType:'TransferWithAuthorization',message:copy(authorization)},cart_hash:'a'.repeat(64),token_total_raw:'20001',quote_expires_at:new Date(now+300000).toISOString(),pay_to:method.pay_to,payer:args.payer,payment_request_id:pid,payment_details_id:'fixture-details',payment_details_total:'0.020001',payment_payload,payment_mandate_contents};
+   const payment_mandate_contents={payment_mandate_id:pid,payment_details_id:detailsId,payment_details_total:{label:'Total',amount:{currency:'USD',value:'0.020001'}},payment_response:{request_id:pid,method_name:'https://www.x402.org',details:{payment_payload:Buffer.from(JSON.stringify(payment_payload)).toString('base64')}},merchant_agent:'ProofWatch',timestamp:new Date(now).toISOString()};
+   v={eip712:{domain:{name:'USD Coin',version:'2',chainId:133,verifyingContract:method.contract_address},types:{TransferWithAuthorization:fields.map(([name,type])=>({name,type}))},primaryType:'TransferWithAuthorization',message:copy(authorization)},cart_hash:'a'.repeat(64),token_total_raw:'20001',quote_expires_at:new Date(now+300000).toISOString(),pay_to:method.pay_to,payer:args.payer,payment_request_id:pid,payment_details_id:detailsId,payment_details_total:'0.020001',payment_payload,payment_mandate_contents};
    state.prepared=copy(v);
   }else if(name==='finalize_payment'){
    const x=copy(args.payment_payload);x.payload.signature=args.signature;
@@ -43,8 +44,8 @@ export function fixture(now=Date.now()){
    if(state.submitError)throw Error('fixture lost submission response');
    v={data:{accepted:true}};
   }else if(name==='query_payment'){
-   v={merchant_name:'Krako',expected_merchant_name:'Krako',payment_request_id:pid,flow_id:'fixture-flow',status:state.status,attribution_verified:true,payment:{gas_fee_advanced:false}};
-   if(state.prepared)Object.assign(v.payment,{status:state.status,flow_id:'fixture-flow',payment_request_id:pid,content_id:c.id,request_id:state.prepared.payment_details_id,chain:'eip155:133',network:'hashkey-testnet',extra_protocol:'eip3009',token:'USDC',token_address:method.contract_address,to_pay_address:method.pay_to,payer_address:state.prepared.payer,amount:'0.020001',pay_amount:'0.020001',tx_signature:'0x'+'4'.repeat(64),completed_at:new Date(now+30000).toISOString()});
+   v={merchant_name:'Krako',expected_merchant_name:'Krako',payment_request_id:pid,flow_id:'fixture-flow',status:state.status,attribution_verified:true,payment:{gas_fee_advanced:state.gasFeeAdvanced}};
+   if(state.prepared)Object.assign(v.payment,{status:state.status,flow_id:'fixture-flow',payment_request_id:pid,content_id:c.id,request_id:state.prepared.payment_details_id,chain:'eip155:133',network:'hashkey-testnet',extra_protocol:'eip3009',token:'USDC',token_address:method.contract_address,to_pay_address:method.pay_to,payer_address:state.prepared.payer,amount:'0.020001',pay_amount:'0.020001',tx_signature:['payment-required','payment-submitted','payment-verified'].includes(state.status)?'':'0x'+'4'.repeat(64),completed_at:new Date(now+30000).toISOString()});
   }else throw Error('Unexpected fixture tool '+name);
   return state.mutate?state.mutate(name,copy(v)):copy(v);
  };

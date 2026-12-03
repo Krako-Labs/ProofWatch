@@ -1,0 +1,43 @@
+{
+  "observedAt": "2026-12-03T04:25:13.112589+00:00",
+  "baseline": "f084bf784723f69423dffe815e07a0dc88d48a20",
+  "preservedRemoteDocs": "02e7bd5196a5451d775760cea962bacc4468c27e",
+  "scope": "HSP guide conformance; protocol fixtures, no live financial actions",
+  "tests": {
+    "command": "HSP_QA_READ_ONLY_CONFIRMED=0 node --test --test-reporter=tap *.test.mjs",
+    "passed": 111,
+    "failed": 0,
+    "log": "tests-rules-20261203.tap"
+  },
+  "independentReview": {
+    "initialSelectedTests": 61,
+    "finalChangedScopeTests": 19,
+    "finalSourceHashesChecked": true
+  },
+  "browser": "Not rerun: no UI changes; previous captures are historical",
+  "liveOrders": 0,
+  "walletSignatures": 0,
+  "payments": 0,
+  "deployments": 0,
+  "live30043Observations": 0,
+  "gateway30043Adapter": "Documentation-based inference: submit_payment.data forwards official Gateway code/msg/data envelope; only exact numeric30043 permits same-ID reconciliation, not automatic retry",
+  "sha256": {
+    "hsp-gateway-result.mjs": "0a22c53ed14003de38c6cf8fb85127ee5d74a105c2208c53e7f91a05fe269a32",
+    "hsp-gateway-result.test.mjs": "cdfcaf495567c5856f6cd189d3b53eb27a2af51b33d02675aa1241b7118256cf",
+    "hsp-payment-poll.mjs": "43edf61a2f1525d8c53404b9e9a743241d93112a4f2ba04fefa159d2aaf57b65",
+    "hsp-payment-poll.test.mjs": "7bb19e85fb87703ed9c1071f7a01502532fc30fca913b50dabe0cbe70b6f5247",
+    "hsp-purchase-fixture.mjs": "d75a33e43b792a217bdd3f8e37bdc3ab23f8f1eedb7974767b6e36c946f00b7c",
+    "hsp-purchase.mjs": "6f225aa17aad7f1bf57a653f3f6c16036b5ff15d9b2fdd03beef966e157a674f",
+    "hsp-purchase.test.mjs": "478bf223cc322d359b56e47672fdbe1a271e0f24a72cdea3b8829cb527cce2f1",
+    "hsp-quote-recovery.test.mjs": "5524d647108c96debb1c09f8820f389ae7e3d9a6a587017761a31eb5487299ed",
+    "hsp-rpc-response.mjs": "074fb0182695e45b1e48b3ba9633d97260e75f211267865cbc964cf1a5e0c0b5",
+    "hsp-rpc-response.test.mjs": "561bce44c422622df5cf88b4758865b51648b75360dd11ca8deed316f4ca6952",
+    "hsp-rule-compliance.test.mjs": "7c669e58fdca63da0ac8a6ab36296ac2134733599b20f6a56f6441bf69310eda",
+    "purchase-operator.mjs": "1164236eb9335056d6904697bfa0274903cedb6d9be72bdc76289142d02076bf"
+  },
+  "gstack": {
+    "exitCode": 0,
+    "summary": "GATE_SUMMARY: listed=6 eligible=1 inspected=1 unread=0 tagged={} unmatched=11 coverage=RH-1,RH-3,RH-4,RH-12,RH-13,RH-14,RH-15,RH-16 languages_unlisted=none candidate=f084bf784723+0c32a05604ec artifact=<local-gstack-artifact>",
+    "scope": "Partial rule coverage only; unmatched source files require manual review. Not full gstack QC."
+  }
+}

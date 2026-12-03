@@ -33,7 +33,7 @@ Verified data can now proceed through a durable HSP purchase workflow. The buyer
 6. Review SIGN: recipient, payer, token_total_raw and expiry. Obtain explicit user approval. Call signing-request. It reads the exact QA token balance, then checks that the quote and approval are still current before returning the unchanged EIP-712 object for the user's wallet.
 7. Pass the wallet signature and unchanged preparation objects to finalize_payment. The CLI rechecks balance and the same approval before finalization.
 8. Review SUBMIT separately and obtain explicit user approval. Send the exact returned payment_mandate_json once.
-9. Recover using query_payment for the same ID. A timeout is uncertain. payment-safe is distinct from payment-finalized.
+9. Recover using query_payment for the same ID, or run watch for 15-second polling. A timeout remains uncertain. payment-safe is distinct from payment-finalized.
 
 The library never signs, constructs JWTs or automatically retries a write. Its confirmation methods are trusted local operator APIs; the browser exposes only fixtures, never live approvals or supplied receipt JSON.
 
@@ -45,9 +45,9 @@ Finality requires matching merchant attribution, order, payment ID, submission I
 
 Query recovery remains possible after data or quote expiry. New signing or submission stops when either expires.
 
-The query command performs one read. The official guide specifies a 15-second polling interval. Stop polling on payment-safe, payment-finalized or payment-failed; payment-safe is still short of finality. After 10 minutes without one of those states, retain the IDs and report pending. Resume queries later instead of making another order.
+The query command performs one read. The watch command polls the saved payment every 15 seconds. It stops on payment-safe, payment-finalized or payment-failed; payment-safe is still short of finality. At 10 minutes without one of those states, watch prints Pending confirmation with flow_id and payment_request_id and continues. An explicit --session-minutes limit may pause the client; resume with the same IDs instead of making another order.
 
-A documented 30043 quote-expired response requires a fresh prepare and new signature. The current code supports re-preparation before submission. After a submission attempt, it conservatively stays query-only because the actual Gateway error envelope has not been observed and classified. Do not interpret a timeout, generic RPC error or payment-required alone as permission to resubmit.
+An exact documented Gateway 30043 envelope under submit_payment.data enters QUOTE_REJECTED. Query the same payment and read the same unpaid cart before a new preparation is allowed. This removes the old quote, mandate and SIGN/SUBMIT approvals; the new preparation must return a new payment_details_id. Fresh sign and submit approvals are required. Unknown responses, generic JSON-RPC 30043, timeouts or payment-required alone never permit resubmission. The envelope adapter is based on official documents and has not been observed with a live rejection. See [the exact boundary and tests](RULE_COMPLIANCE.md#quote-rejection).
 
 ## Source and limits
 
@@ -79,8 +79,37 @@ The complete sequence is available through purchase-operator.mjs. All commands u
 | finalize | --id and --signature-file. The file must be a private regular file containing the wallet signature. No wallet private key is accepted. |
 | submit | --id. Requires separate SUBMIT approval. Forwards the exact finalized bytes once. |
 | query | --id. Reconciles the same payment without a second submission. |
+| watch | --id. Queries every 15 seconds, reports Pending confirmation at 10 minutes and continues. Optional --session-minutes sets an explicit finite session; IDs remain resumable. |
 | status | Offline. --id. Returns saved IDs and state without the signed mandate or user authorization. Use query for a fresh HSP payment observation. |
 
 For commands that create or update state, the directory must exist or have an existing parent; it is created with mode 0700 when absent. Offline status and review require an existing private database and never create an empty state directory. The local data-seller key signs data offers only. It is separate from the payer's wallet and remains in a mode-0600 file. This local seller is part of the controlled demonstration, not an independently operated commercial data provider.
 
 The caller does not have to manufacture a signed USD report. The draft command obtains the existing buyer/seller AI workflow, rechecks its source signature and reference, and creates a new offer that binds the explicitly supplied USD price and recipient. Actual token debit remains the unchanged gateway quote, not a USD conversion calculated by the app.
+
+
+<br />
+
+## Query and resume examples
+
+These commands only query HSP and update the local observation record. They do not sign, submit or create an order.
+
+```sh
+PROOFWATCH_STATE='/path/to/private-state'
+PROOFWATCH_PURCHASE='saved-purchase-id'
+
+node purchase-operator.mjs query --state "$PROOFWATCH_STATE" --id "$PROOFWATCH_PURCHASE"
+node purchase-operator.mjs watch --state "$PROOFWATCH_STATE" --id "$PROOFWATCH_PURCHASE"
+```
+
+For a client that can run for only ten minutes, select that limit explicitly:
+
+```sh
+node purchase-operator.mjs watch --state "$PROOFWATCH_STATE" --id "$PROOFWATCH_PURCHASE" --session-minutes 10
+node purchase-operator.mjs status --state "$PROOFWATCH_STATE" --id "$PROOFWATCH_PURCHASE"
+```
+
+Repeat watch with the same ID to resume. Status and review remain available offline. Reports separate authorizedTerms from observedPayment; missing observed fields are unavailable, and approved token units are not proof of received funds.
+
+A REPREPARATION_REQUIRED result means an exact quote rejection was reconciled. Run prepare explicitly, review the new SIGN terms, obtain that approval, export signing-request and pass the new wallet signature to finalize. Then review and separately approve SUBMIT. An existing finalized mandate is never reused. If data or cart expiry has passed, the purchase remains held.
+
+Old saved records that lack the selected-network fee snapshot are also held before signing. For an unsubmitted, unexpired record, read-order refreshes the fee snapshot and clears the old quote and payer/sign/submission approvals. Review and confirm those terms again.
