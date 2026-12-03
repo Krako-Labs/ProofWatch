@@ -4,6 +4,16 @@ Verify a requested data report, then purchase it through a durable HSP workflow.
 
 HSK Chain Horizon Hackathon Seoul 2026 · Payments · Team Krako.
 
+## Submission update - 2026-12-03 12:15 KST
+
+- **Initial submission completed:** [Build 53063](https://dorahacks.io/build/53063); saved entry and track rechecked in DoraHacks at 12:11-12:15 KST.
+- **Track:** Agent Payments & A2A Settlement (HSP: HashKey Settlement Platform).
+- **Current demo video:** https://youtu.be/s0TfNauagGA
+- Judging and selection results are not confirmed. This repository remains **PRIVATE**; judge access to the source is unresolved.
+- Implementation evidence remains pinned to [`0bc6957`](https://github.com/Krako-Labs/ProofWatch/commit/0bc69572764e0cbe112db9da725a1b3b2d66d379). No live HSP order, wallet signature or payment has been executed.
+
+<br />
+
 ## Navigation
 
 - [Current implementation](#current-implementation) — implemented behavior and verification
@@ -45,9 +55,9 @@ For the real operator sequence, read [HSP purchase steps](HSP_PURCHASE.md). Conf
 
 <br />
 
-## Submission status
+## Submission history and scope
 
-The code and local demos support a prototype submission. The exact entry form, judge-accessible links and final entry status remain unverified. The repository is private. No actual settlement, public deployment or contest submission is claimed.
+**Historical, before initial submission:** At the 2026-12-03 implementation checkpoint, the code and local demos supported a prototype entry, but the entry form, judge-accessible links and submitted-entry status had not yet been verified. No contest submission had been recorded at that stage. The submission update above is current; actual settlement and public deployment remain unexecuted.
 
 The local seller is part of this controlled demonstration. It is not an independently operated commercial data provider. Shared contest-authored protocol and presentation code is disclosed in the submission draft.
 
@@ -56,7 +66,7 @@ The local seller is part of this controlled demonstration. It is not an independ
 <details>
 <summary>Dated development checkpoints</summary>
 
-These entries describe earlier states. The current implementation and evidence above supersede old blockers and feature limits.
+These entries describe earlier states. The current implementation and evidence above supersede old blockers and feature limits. Submission and video-authorization statements below belong to their dated checkpoints; use the submission update above for current entry and video status.
 
 Buyer checks data authenticity against an explicit trusted seller key and order freshness before proposing payment.
 

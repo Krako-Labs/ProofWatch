@@ -1,5 +1,15 @@
 # ProofWatch — current evidence, December 3, 2026
 
+## Submission update - 2026-12-03 12:15 KST
+
+- **Initial submission completed:** [Build 53063](https://dorahacks.io/build/53063); saved entry and track rechecked in DoraHacks at 12:11-12:15 KST.
+- **Track:** Agent Payments & A2A Settlement (HSP: HashKey Settlement Platform).
+- **Current demo video:** https://youtu.be/s0TfNauagGA
+- Judging and selection results are not confirmed. This repository remains **PRIVATE**; judge access to the source is unresolved.
+- Implementation evidence remains pinned to [`0bc6957`](https://github.com/Krako-Labs/ProofWatch/commit/0bc69572764e0cbe112db9da725a1b3b2d66d379). No live HSP order, wallet signature or payment has been executed.
+
+<br />
+
 The verified data purchase workflow and operator CLI are implemented. Local protocol tests and actual read-only service checks passed. No live order, wallet signature or payment has been executed.
 
 ## Navigation
@@ -7,7 +17,7 @@ The verified data purchase workflow and operator CLI are implemented. Local prot
 - [Verification](#verification) — results and raw evidence
 - [Run](#run) — reproduce the local checks
 - [Scope](#scope) — implemented behavior and limits
-- [Submission](#submission) — remaining publication and entry work
+- [Submission](#submission) — entry status and remaining source access
 
 <br />
 
@@ -49,6 +59,6 @@ The live workflow currently supports QA chain 133 with USDC/EIP-3009. Data reads
 
 ## Submission
 
-The repository remains private. The entry form, public demo/video links and final submission status have not been verified. Initial testnet submission and the later mainnet requirement for selected teams are separate, as recorded in the organizer guidance. See [submission draft](SUBMISSION_DRAFT.md).
+**Historical, before initial submission:** At the December 3 implementation checkpoint, the entry form, demo/video links and submission status had not yet been verified. Initial submission is now complete and the current video is linked above. The repository remains private, with judge source access unresolved. Initial testnet submission and the later mainnet requirement for selected teams remain separate. See [submission draft](SUBMISSION_DRAFT.md) for the preserved preparation record.
 
-Shared contest-authored transport and presentation code is disclosed. Shared-helper eligibility and license selection remain entry review items. Final video production remains outside this development task under the recorded founder direction.
+Shared contest-authored transport and presentation code is disclosed. Shared-helper eligibility and license selection remain entry review items. Video production was outside that earlier code-development task; the completed current demo is linked above.
