@@ -1,5 +1,17 @@
 # ProofWatch — current evidence, December 3, 2026
 
+## Rules review — December 3, 2026
+
+**111/111 full regression tests passed.** Independent review passed 61 focused tests, then 19 tests covering the final changes; those focused counts overlap. The reviewed implementation is [2568c5d](https://github.com/Krako-Labs/ProofWatch/commit/2568c5d958d5cd8c39ad1ef7f01a95cc9ae16b60).
+
+The operator now follows the 15-second polling and ten-minute Pending notice rules, preserves actual status and failure reasons, binds the selected network's fee policy to approval, and checks quote expiry after asynchronous responses. Strict documented Gateway 30043 recovery retains the same order and requires fresh signing and submission approvals. The live 30043 response format and actual settlement remain unobserved.
+
+[Rules and implementation review](RULE_COMPLIANCE.md) · [Operator commands](HSP_PURCHASE.md) · [Full test output](evidence/tests-rules-20261203.tap) · [Source hashes and verification scope](evidence/rule-compliance-20261203.json)
+
+These checks used fixtures and local databases. No live order, signature, payment or deployment ran. Initial testnet submission and selected-team/mainnet requirements are separate; use the rules review for the official stage distinction. Treatment of commits after the 13:00 KST submission cutoff is unconfirmed. Earlier browser and network evidence below remains historical.
+
+<br />
+
 ## Submission and source update - 2026-12-03 12:34 KST
 
 - **Initial submission completed:** [Build 53063](https://dorahacks.io/build/53063); saved entry and track rechecked in DoraHacks at 12:11-12:15 KST.
@@ -26,7 +38,8 @@ The verified data purchase workflow and operator CLI are implemented. Local prot
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| Post-submission regression | 78/78 PASS | [Raw test output](evidence/tests-postsubmission-20261203.tap) · [Scope and source hashes](evidence/code-safeguards-20261203.json) |
+| Current rules regression | 111/111 PASS | [Full test output](evidence/tests-rules-20261203.tap) · [Scope and source hashes](evidence/rule-compliance-20261203.json) |
+| Earlier post-submission regression | 78/78 PASS | [Raw test output](evidence/tests-postsubmission-20261203.tap) · [Scope and source hashes](evidence/code-safeguards-20261203.json) |
 | Earlier Chrome lifecycle scenarios | 6/6 PASS at 1200px and 390px; no horizontal overflow. Not rerun for this backend/CLI update. | [Browser results](evidence/browser-purchase-20261203.json) |
 | AI and dual HSK RPC read | PASS at 08:30:52 KST; local USD offer verified | [Read-only data evidence](evidence/live-usd-quote-20261203.json) |
 | New HSP transport | PASS at 08:32:10 KST; initialization, tool schemas and chain configuration | [Read-only HSP evidence](evidence/hsp-purchase-readonly-20261203.json) |

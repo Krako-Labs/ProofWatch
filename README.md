@@ -59,8 +59,8 @@ These two examples need no wallet, HSP account or local AI model. Stop the serve
 
 | Verification | Recorded result |
 | --- | --- |
-| Local regression tests | **78/78 passed** after the post-submission safeguards update. [Test output](evidence/tests-postsubmission-20261203.tap) · [Scope and source hashes](evidence/code-safeguards-20261203.json) |
-| Chrome lifecycle checks | **6/6 passed** at 1200px and 390px before that backend/CLI update. Browser checks were not rerun for the update. [Results](evidence/browser-purchase-20261203.json) |
+| Local regression tests | **111/111 passed** after the HSP rules review. [Test output](evidence/tests-rules-20261203.tap) · [Scope and source hashes](evidence/rule-compliance-20261203.json) |
+| Chrome lifecycle checks | **6/6 passed** at 1200px and 390px at the earlier checkpoint. Browser checks were not rerun for the current backend/CLI update. [Results](evidence/browser-purchase-20261203.json) |
 | Actual read-only integrations | Local AI and two HSK RPC reads, plus HSP tool-schema and chain-configuration reads. [Data evidence](evidence/live-usd-quote-20261203.json) · [HSP evidence](evidence/hsp-purchase-readonly-20261203.json) |
 
 **Current scope:** The payment lifecycle and token-balance safeguards are verified with fixtures. No live HSP order, wallet signature, payment or mainnet deployment has been executed. The local seller is part of the controlled demo; agreement between two RPC endpoints does not by itself prove an independent data source is truthful.
@@ -76,4 +76,4 @@ The entry is submitted; judging and selection are pending. See [current status a
 - [purchase-operator.mjs](purchase-operator.mjs) — operator CLI and approval handoffs
 - [interactive.mjs](interactive.mjs) and [preview.mjs](preview.mjs) — local app and isolated report preview
 
-Read the [HSP operator guide](HSP_PURCHASE.md) for the complete service sequence and recovery rules. The [submission preparation record](SUBMISSION_DRAFT.md) preserves the original entry evidence and shared-code disclosure. Earlier dated updates are kept in [README history](docs/README_HISTORY.md).
+Read the [HSP operator guide](HSP_PURCHASE.md) for the complete service sequence and recovery rules, and the [rules and implementation review](RULE_COMPLIANCE.md) for current requirements and limits. The [submission preparation record](SUBMISSION_DRAFT.md) preserves the original entry evidence and shared-code disclosure. Earlier dated updates are kept in [README history](docs/README_HISTORY.md).
