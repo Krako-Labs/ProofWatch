@@ -18,7 +18,7 @@ flowchart LR
  Result --> Browser
 ```
 
-Only a fixed scenario ID is accepted. No user-controlled filesystem paths, external service URLs, shell commands or payment parameters. ActionPay preview exposes only the fixed contest artifact, never host capacity. Local operator app remains separate.
+Only a fixed scenario ID is accepted. No user-controlled filesystem paths, external service URLs, shell commands or payment parameters. ProofWatch preview exposes only the fixed signed-report scenarios. Local operator app remains separate.
 
 ## Verification
 
