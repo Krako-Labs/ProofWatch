@@ -2,24 +2,29 @@ import {parseArgs} from 'node:util';
 import {resolve,join} from 'node:path';
 import {mkdirSync,existsSync,lstatSync,readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
-import {PurchaseLedger,openQaGateway,decimalRaw} from './hsp-purchase.mjs';
+import {PurchaseLedger,openQaGateway,decimalRaw,purchaseSummary,readSavedPurchase} from './hsp-purchase.mjs';
 import {captureUsdQuote} from './purchase-quote.mjs';
 
-function privateDirectory(value){
+function privateDirectory(value,{create=true}={}){
  if(!value)throw Error('--state private-directory is required');
  const path=resolve(value);
- if(!existsSync(path))mkdirSync(path,{mode:0o700});
+ if(!existsSync(path)&&create)mkdirSync(path,{mode:0o700});
  const st=lstatSync(path);
  if(!st.isDirectory()||st.isSymbolicLink()||(st.mode&0o077)!==0)throw Error('State directory must be a private real directory (0700)');
  return path;
 }
-function summary(p){return {id:p.id,mode:p.mode,state:p.state,payment:p.payment,flowId:p.flowId,paymentRequestId:p.paymentRequestId,proofDigest:p.proofDigest,usdPrice:p.usdPrice,expiresAt:new Date(p.expiresAt).toISOString(),tokenTotalRaw:p.prepared?.token_total_raw,quoteExpiresAt:p.prepared?.quote_expires_at};}
+const summary=purchaseSummary;
 const commands=new Set(['draft','status','review','confirm','create-order','read-order','prepare','signing-request','finalize','submit','query']);
 export async function operate(argv,{connect=openQaGateway,capture=captureUsdQuote,now=()=>Date.now()}={}){
  const keys=['state','id','stage','approval','recipient','payer','price-usd','max-token-raw','request','signature-file'];
  const {values,positionals}=parseArgs({args:argv,options:Object.fromEntries(keys.map(k=>[k,{type:'string'}])),allowPositionals:true});
  const command=positionals[0];if(positionals.length!==1||!commands.has(command))throw Error('Command: draft | status | review | confirm | create-order | read-order | prepare | signing-request | finalize | submit | query');
- const directory=privateDirectory(values.state);
+ const offline=['status','review'].includes(command);
+ const directory=privateDirectory(values.state,{create:!offline});
+ if(offline){
+  if(command==='review'&&!values.stage)throw Error('--stage is required');
+  return readSavedPurchase(join(directory,'purchases.sqlite'),values.id,{stage:command==='review'?values.stage:undefined});
+ }
  const gateway=await connect(),ledger=new PurchaseLedger(join(directory,'purchases.sqlite'),gateway);
  try{
   if(command==='draft'){
@@ -29,8 +34,6 @@ export async function operate(argv,{connect=openQaGateway,capture=captureUsdQuot
   }
   if(!values.id)throw Error('--id is required');
   const id=values.id;
-  if(command==='status')return summary(ledger.get(id));
-  if(command==='review')return ledger.review(id,values.stage);
   if(command==='confirm'){
    if(!values.approval)throw Error('--approval exact digest from review is required');
    return summary(ledger.confirm(id,values.stage,values.approval,now()));
@@ -38,7 +41,7 @@ export async function operate(argv,{connect=openQaGateway,capture=captureUsdQuot
   if(command==='create-order')return summary(await ledger.createOrder(id,now()));
   if(command==='read-order')return summary(await ledger.readOrder(id,now()));
   if(command==='prepare')return {...summary(await ledger.prepare(id,now())),review:ledger.review(id,'SIGN')};
-  if(command==='signing-request')return ledger.signingRequest(id,now());
+  if(command==='signing-request')return await ledger.signingRequest(id,now());
   if(command==='finalize'){
    const file=values['signature-file'];if(!file)throw Error('--signature-file is required; no private wallet key is accepted');
    const st=lstatSync(file);if(!st.isFile()||st.isSymbolicLink()||(st.mode&0o077)!==0||st.size>256)throw Error('Signature file must be a private regular file');

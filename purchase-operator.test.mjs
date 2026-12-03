@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {mkdtempSync,writeFileSync,rmSync,readFileSync,existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {generateKeyPairSync,sign} from 'node:crypto';
@@ -37,4 +37,28 @@ test('USD adapter re-verifies source signature and binds actual recipient before
  const seller=generateKeyPairSync('ed25519'),terms={payTo:source.payTo,payer:source.payer,priceMinor:2,maxTokenRaw:'25000'};
  const p=bindUsdQuote(workflow,terms,seller.privateKey,now);assert.equal(p.report.currency,'USD');assert.equal(p.report.payee,terms.payTo);assert.equal(p.report.priceMinor,2);assert.notEqual(p.report.signature,sourceReport.signature);
  sourceReport.data='forged';assert.throws(()=>bindUsdQuote(workflow,terms,seller.privateKey,now),/rejected/);
+});
+
+test('saved status and review remain available during an HSP outage without changing the database',async()=>{
+ const directory=mkdtempSync(join(tmpdir(),'proofwatch-offline-')),f=fixture(now);
+ try{
+  const p=await operate(['draft','--state',directory,'--request','HSK/USD','--recipient',f.input.payTo,'--payer',f.input.payer,'--price-usd','0.02','--max-token-raw','25000'],{connect:async()=>f.gateway,capture:async()=>f.input,now:()=>now});
+  const file=join(directory,'purchases.sqlite'),before=readFileSync(file);let connections=0;
+  const options={connect:async()=>{connections++;throw Error('HSP unavailable');}};
+  const status=await operate(['status','--state',directory,'--id',p.id],options);
+  const review=await operate(['review','--state',directory,'--id',p.id,'--stage','RECIPIENT'],options);
+  assert.equal(connections,0);assert.equal(status.observation,'SAVED_LOCAL_STATE');assert.equal(status.mode,'FIXTURE_ONLY');
+  assert.equal(status.paymentRequestId,p.paymentRequestId);assert.equal(review.approvalDigest,p.review.approvalDigest);
+  assert.doesNotMatch(JSON.stringify({status,review}),/payment_mandate_json|user_authorization/);
+  assert.deepEqual(readFileSync(file),before);
+  await assert.rejects(operate(['status','--state',directory,'--id','missing'],options),/Unknown purchase/);
+  await assert.rejects(operate(['review','--state',directory,'--id',p.id],options),/stage/);
+ }finally{rmSync(directory,{recursive:true,force:true});}
+});
+test('offline status does not create an empty state directory or database',async()=>{
+ const directory=mkdtempSync(join(tmpdir(),'proofwatch-absent-')),absent=join(directory,'absent');
+ try{
+  await assert.rejects(operate(['status','--state',absent,'--id','missing'],{connect:async()=>{throw Error('must not connect');}}),/ENOENT/);
+  assert.equal(existsSync(absent),false);
+ }finally{rmSync(directory,{recursive:true,force:true});}
 });

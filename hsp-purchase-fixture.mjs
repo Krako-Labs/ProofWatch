@@ -15,7 +15,7 @@ export function signedPurchase(now=Date.now()){
  return {report,order,reference,sellerKey:publicKey.export({type:'spki',format:'pem'}),payTo,payer,maxTokenRaw:'25000'};
 }
 export function fixture(now=Date.now()){
- const seen=[],state={status:'payment-required',cart:null,prepared:null,mandate:null,submitError:false,createError:false,mutate:null};
+ const seen=[],state={status:'payment-required',cart:null,prepared:null,mandate:null,submitError:false,createError:false,mutate:null,balanceRaw:'30000',balanceMutate:null,balanceError:false,balanceRead:null};
  const call=async(name,args)=>{
   seen.push({name,args:copy(args)});
   let v;
@@ -48,7 +48,14 @@ export function fixture(now=Date.now()){
   }else throw Error('Unexpected fixture tool '+name);
   return state.mutate?state.mutate(name,copy(v)):copy(v);
  };
- return {gateway:fixtureGateway(call,fixtureConfig),seen,state,now,input:signedPurchase(now)};
+ const balanceSeen=[];
+ const readBalance=async request=>{
+  balanceSeen.push(copy(request));if(state.balanceError)throw Error('fixture balance unavailable');
+  if(state.balanceRead)await state.balanceRead();
+  const value={...request,source:'FIXTURE_ONLY',balanceRaw:state.balanceRaw,blockNumber:'0x64',blockHash:'0x'+'6'.repeat(64),blockTimestamp:new Date(now).toISOString(),observedAt:new Date(now).toISOString()};
+  return state.balanceMutate?state.balanceMutate(value):value;
+ };
+ return {gateway:fixtureGateway(call,fixtureConfig,{readBalance}),seen,balanceSeen,state,now,input:signedPurchase(now)};
 }
 export function approve(ledger,id,stage,now){return ledger.confirm(id,stage,ledger.review(id,stage).approvalDigest,now);}
 export async function toPrepared(ledger,f){
@@ -57,5 +64,5 @@ export async function toPrepared(ledger,f){
  approve(ledger,id,'PAYER',f.now);await ledger.prepare(id,f.now);return id;
 }
 export async function toFinalizedMandate(ledger,f){
- const id=await toPrepared(ledger,f);approve(ledger,id,'SIGN',f.now);ledger.signingRequest(id,f.now);await ledger.finalize(id,'0x'+'5'.repeat(130),f.now);return id;
+ const id=await toPrepared(ledger,f);approve(ledger,id,'SIGN',f.now);await ledger.signingRequest(id,f.now);await ledger.finalize(id,'0x'+'5'.repeat(130),f.now);return id;
 }

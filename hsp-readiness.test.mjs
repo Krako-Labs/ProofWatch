@@ -9,3 +9,21 @@ test('HTTP rejection never becomes readiness',async()=>{await assert.rejects(che
 test('reject duplicate tool names and malformed required field arrays',()=>{assert.throws(()=>validate([...tools,tools[0]],config));assert.throws(()=>validate(tools.map(t=>t.name==='submit_payment'?{...t,inputSchema:{required:'payment_mandate_json'}}:t),config))});
 
 test('default transport is disabled without local QA confirmation',async()=>{const old=process.env.HSP_QA_READ_ONLY_CONFIRMED;delete process.env.HSP_QA_READ_ONLY_CONFIRMED;try{await assert.rejects(check(),/not enabled/)}finally{if(old!==undefined)process.env.HSP_QA_READ_ONLY_CONFIRMED=old}});
+
+test('readiness accepts notifications and batched responses through the shared MCP parser',async()=>{
+ for(const encode of [
+  messages=>JSON.stringify(messages),
+  messages=>'event: message\r\ndata: '+JSON.stringify(messages)+'\r\n\r\n',
+ ]){
+  const seen=[];
+  const fetcher=async(url,opts)=>{
+   const request=JSON.parse(opts.body);seen.push(request);
+   if(request.id===undefined)return new Response(null,{status:202});
+   const result=request.method==='initialize'?{protocolVersion:'2025-03-26'}:request.method==='tools/list'?{tools}:{structuredContent:config};
+   const notice={jsonrpc:'2.0',method:'notifications/message',params:{level:'info',data:'ready'}};
+   return new Response(encode([notice,{jsonrpc:'2.0',id:request.id,result}]),{status:200});
+  };
+  const result=await check(fetcher);assert.equal(result.paymentStatus,'NOT_EXECUTED');
+  assert.deepEqual(seen.map(x=>x.method),['initialize','notifications/initialized','tools/list','tools/call']);
+ }
+});

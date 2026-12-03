@@ -10,8 +10,8 @@ test('USD-signed verified data follows all separate approvals and preserves exac
  const f=fixture(now),l=new PurchaseLedger(':memory:',f.gateway);
  try{
   const id=await toPrepared(l,f);
-  assert.throws(()=>l.signingRequest(id,now),/approval/);
-  approve(l,id,'SIGN',now);const typed=l.signingRequest(id,now);
+  await assert.rejects(l.signingRequest(id,now),/approval/);
+  approve(l,id,'SIGN',now);const typed=await l.signingRequest(id,now);
   assert.deepEqual(typed.eip712,f.state.prepared.eip712);
   await l.finalize(id,'0x'+'5'.repeat(130),now);
   await assert.rejects(l.submit(id,now),/submission approval/);
@@ -41,7 +41,7 @@ test('quote rejects changed token, extra typed fields, over-budget amount and wr
  }
 });
 test('new quote revokes sign consent; stale data rejects signing and submitting',async()=>{
- const f=fixture(now),l=new PurchaseLedger(':memory:',f.gateway);try{const id=await toPrepared(l,f);approve(l,id,'SIGN',now);await l.prepare(id,now+1000);assert.throws(()=>l.signingRequest(id,now+1000),/approval/);approve(l,id,'SIGN',now+1000);assert.throws(()=>l.signingRequest(id,now+120000),/expired/);}finally{l.close();}
+ const f=fixture(now),l=new PurchaseLedger(':memory:',f.gateway);try{const id=await toPrepared(l,f);approve(l,id,'SIGN',now);await l.prepare(id,now+1000);await assert.rejects(l.signingRequest(id,now+1000),/approval/);approve(l,id,'SIGN',now+1000);await assert.rejects(l.signingRequest(id,now+120000),/expired/);}finally{l.close();}
 });
 test('lost submit response survives restart, never resubmits, and timeout remains recoverable',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'proofwatch-purchase-')),path=join(dir,'purchase.sqlite'),f=fixture(now);let l=new PurchaseLedger(path,f.gateway);
@@ -87,7 +87,7 @@ test('lost preparation and finalization are reconciled before a fresh separately
    f.state.mutate=null;
    assert.equal((await l.recover(id)).state,'ORDER_VERIFIED');
    await l.prepare(id,now+1000);
-   assert.throws(()=>l.signingRequest(id,now+1000),/approval/);
+   await assert.rejects(l.signingRequest(id,now+1000),/approval/);
    assert.equal(f.seen.some(x=>x.name==='submit_payment'),false);
   }finally{l.close();}
  }
@@ -126,5 +126,51 @@ test('gateway token configuration is read again before a write and changes block
   await assert.rejects(l.createOrder(p.id,now),/configuration changed/);
   assert.equal(l.get(p.id).state,'AWAITING_RECIPIENT_CONFIRMATION');
   assert.equal(f.seen.filter(x=>x.name==='create_order').length,0);
+ }finally{l.close();}
+});
+
+test('signing and finalization require configured-token balance including the quoted fee',async()=>{
+ const f=fixture(now),l=new PurchaseLedger(':memory:',f.gateway);
+ try{
+  const id=await toPrepared(l,f);approve(l,id,'SIGN',now);
+  f.state.balanceRaw='20000';
+  await assert.rejects(l.signingRequest(id,now),/Insufficient configured token/);
+  await assert.rejects(l.finalize(id,'0x'+'5'.repeat(130),now),/Insufficient configured token/);
+  assert.equal(l.get(id).state,'AWAITING_SIGNATURE');assert.equal(f.seen.some(x=>x.name==='finalize_payment'),false);
+  f.state.balanceRaw='20001';
+  const request=await l.signingRequest(id,now);
+  assert.deepEqual(request.eip712,f.state.prepared.eip712);
+  assert.deepEqual(f.balanceSeen.at(-1),{chainId:133,tokenAddress:fixtureConfig.tokens[0].address,payer:f.input.payer});
+  assert.equal(request.balance.balanceRaw,'20001');assert.equal(request.balance.source,'FIXTURE_ONLY');
+ }finally{l.close();}
+});
+test('unavailable or misbound token balance never exports a signing request',async()=>{
+ const f=fixture(now),l=new PurchaseLedger(':memory:',f.gateway);
+ try{
+  const id=await toPrepared(l,f);approve(l,id,'SIGN',now);
+  f.state.balanceError=true;await assert.rejects(l.signingRequest(id,now),/balance unavailable/);f.state.balanceError=false;
+  for(const patch of [{chainId:177},{tokenAddress:'0x'+'7'.repeat(40)},{payer:'0x'+'7'.repeat(40)},{source:'QA_RPC_READ_ONLY'},{balanceRaw:'20001.0'},{balanceRaw:20001},{balanceRaw:(2n**256n).toString()},{blockHash:'not-a-block'}]){
+   f.state.balanceMutate=value=>({...value,...patch});await assert.rejects(l.signingRequest(id,now));
+  }
+  assert.equal(f.seen.some(x=>x.name==='finalize_payment'),false);
+ }finally{l.close();}
+});
+test('quote expiry during the asynchronous balance read blocks typed data export',async()=>{
+ const f=fixture(now),l=new PurchaseLedger(':memory:',f.gateway);
+ f.state.mutate=(name,v)=>{if(name==='prepare_payment')v.quote_expires_at=new Date(now+5).toISOString();return v;};
+ try{
+  const id=await toPrepared(l,f);approve(l,id,'SIGN',now);
+  f.state.balanceRead=()=>new Promise(resolve=>setTimeout(resolve,20));
+  await assert.rejects(l.signingRequest(id,now),/Quote expired/);
+  assert.equal(l.get(id).state,'AWAITING_SIGNATURE');
+ }finally{l.close();}
+});
+test('new quote or approval changes during balance reading invalidate the pending signing request',async()=>{
+ const f=fixture(now),l=new PurchaseLedger(':memory:',f.gateway);
+ try{
+  const id=await toPrepared(l,f);approve(l,id,'SIGN',now);
+  f.state.balanceRead=async()=>{await l.prepare(id,now+1);};
+  await assert.rejects(l.signingRequest(id,now),/Purchase changed/);
+  assert.equal(l.get(id).approvals.SIGN,undefined);assert.equal(f.seen.some(x=>x.name==='finalize_payment'),false);
  }finally{l.close();}
 });

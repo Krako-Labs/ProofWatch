@@ -1,0 +1,29 @@
+{
+  "observedAt": "2026-12-03T03:47:24.121283+00:00",
+  "baseline": "28e738afeab07cc767cf36580f3e4715f43c7cf1",
+  "scope": "Post-submission code safeguards; fixture tests only",
+  "tests": {
+    "command": "node --test --test-reporter=tap *.test.mjs",
+    "passed": 78,
+    "failed": 0,
+    "log": "tests-postsubmission-20261203.tap"
+  },
+  "liveHspOrders": 0,
+  "walletSignatures": 0,
+  "payments": 0,
+  "liveBalanceReads": 0,
+  "browser": "Not rerun: no UI changes; earlier six Chrome checks remain historical",
+  "sha256": {
+    "hsp-purchase.mjs": "21511c2cffd0c9765913cc218cefb1dd79f52377432c7bee4075b41655a47fb1",
+    "hsp-purchase.test.mjs": "21e163959ef4377971029e1a53f0d6a5c4666e63bd079d6fd8a052893b39ba51",
+    "hsp-purchase-fixture.mjs": "da6d3fb3c918238bffef2f1d26a45acccd968aceb5c5ca8af3fa0bfb8ae9b27f",
+    "purchase-operator.mjs": "f5bd3900f332df646a2873fb77d296e5edafb14419475546dd598580fe2ce789",
+    "purchase-operator.test.mjs": "8f5f6ccecc340c7be7281e70cd6b5d78d1dac2f3105ada1b7ec6c43b330b5832",
+    "qa-token-balance.mjs": "ea37f06fd92476ccce62f901400bf7ed14c5807c143c01f400b04c24907d3709",
+    "qa-token-balance.test.mjs": "8932ca9fac05ea2c41c5b973412b59ac79185ed9e8e8c2ff5a1700563179f4d2",
+    "hsp-rpc-response.mjs": "390b7391b756fc16903f194d575b481fe675a45724422b31ccb8a51f63bb3488",
+    "hsp-rpc-response.test.mjs": "c38d5637df3010212436053c7c6ead10b1b6d458558e34408d9d6eeb0947e3b6",
+    "hsp-readiness.mjs": "6f701cdd6dd5bf3260eb01f75f1891d43d0ba8d2ddd8367189b2dc4989eab3b3",
+    "hsp-readiness.test.mjs": "b8c1a088ac4c6a28b5859e67bfcca8d33b839b4a2ab46c90f2973be9e4559afd"
+  }
+}

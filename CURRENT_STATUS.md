@@ -7,7 +7,7 @@
 - **Current demo video:** https://youtu.be/s0TfNauagGA
 - Judging and selection results are not confirmed.
 - **Source: PUBLIC.** Anonymous requests without authentication or cookies returned HTTP 200 for repository metadata, [README.md](README.md), and [core.mjs](core.mjs); metadata confirms public visibility.
-- Implementation evidence remains pinned to [`0bc6957`](https://github.com/Krako-Labs/ProofWatch/commit/0bc69572764e0cbe112db9da725a1b3b2d66d379). No live HSP order, wallet signature or payment has been executed.
+- Initial implementation evidence remains pinned to [`0bc6957`](https://github.com/Krako-Labs/ProofWatch/commit/0bc69572764e0cbe112db9da725a1b3b2d66d379). No live HSP order, wallet signature or payment has been executed.
 
 <br />
 
@@ -26,8 +26,8 @@ The verified data purchase workflow and operator CLI are implemented. Local prot
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| Full regression | 59/59 PASS | [Raw test output](evidence/tests-purchase-20261203.tap) |
-| Chrome lifecycle scenarios | 6/6 PASS at 1200px and 390px; no horizontal overflow | [Browser results](evidence/browser-purchase-20261203.json) |
+| Post-submission regression | 78/78 PASS | [Raw test output](evidence/tests-postsubmission-20261203.tap) · [Scope and source hashes](evidence/code-safeguards-20261203.json) |
+| Earlier Chrome lifecycle scenarios | 6/6 PASS at 1200px and 390px; no horizontal overflow. Not rerun for this backend/CLI update. | [Browser results](evidence/browser-purchase-20261203.json) |
 | AI and dual HSK RPC read | PASS at 08:30:52 KST; local USD offer verified | [Read-only data evidence](evidence/live-usd-quote-20261203.json) |
 | New HSP transport | PASS at 08:32:10 KST; initialization, tool schemas and chain configuration | [Read-only HSP evidence](evidence/hsp-purchase-readonly-20261203.json) |
 | Live orders, wallet signatures, payments | 0 | [Validation scope](evidence/purchase-validation-20261203.json) |
@@ -52,7 +52,11 @@ Use Node.js 26. Chrome is required only for the browser check. For the actual op
 
 The buyer rechecks the source signature, requested feed and block, reference value and freshness. A new local seller offer binds an explicit USD price and the actual recipient. The local seller is part of the demonstration, not an independent commercial service.
 
+The signing preflight reads the confirmed payer's balance at the exact configured USDC contract on QA chain 133. It compares integer raw units against token_total_raw and blocks missing funds, wrong-chain data, stale blocks, quote expiry and approval changes during the read. This update's RPC checks use fixtures; no live balance observation is claimed.
+
 SQLite saves the order, approvals and payment stages. The code preserves the gateway's EIP-712 request and final mandate bytes. Lost responses recover by querying the same payment. A finalized result must match the merchant, all relevant IDs, payer, recipient, chain, token, locked amount and transaction proof. A transaction cannot finalize two purchases.
+
+The status and review commands read saved private state without contacting HSP. The shared MCP parser handles JSON and SSE batches, notifications and independent server request IDs.
 
 The live workflow currently supports QA chain 133 with USDC/EIP-3009. Data reads can use HSK chain 177; they are distinct from the payment network. The browser exposes fixtures only. Actual payment still needs confirmed addresses, an approved price and token budget, a wallet signature and separate submission approval.
 

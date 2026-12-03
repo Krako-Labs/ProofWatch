@@ -11,7 +11,7 @@ HSK Chain Horizon Hackathon Seoul 2026 · Payments · Team Krako.
 - **Current demo video:** https://youtu.be/s0TfNauagGA
 - Judging and selection results are not confirmed.
 - **Source: PUBLIC.** Anonymous requests without authentication or cookies returned HTTP 200 for repository metadata, [README.md](README.md), and [core.mjs](core.mjs); metadata confirms public visibility.
-- Implementation evidence remains pinned to [`0bc6957`](https://github.com/Krako-Labs/ProofWatch/commit/0bc69572764e0cbe112db9da725a1b3b2d66d379). No live HSP order, wallet signature or payment has been executed.
+- Initial implementation evidence remains pinned to [`0bc6957`](https://github.com/Krako-Labs/ProofWatch/commit/0bc69572764e0cbe112db9da725a1b3b2d66d379). No live HSP order, wallet signature or payment has been executed.
 
 <br />
 
@@ -30,10 +30,10 @@ HSK Chain Horizon Hackathon Seoul 2026 · Payments · Team Krako.
 
 The buyer checks the seller signature, requested feed and block, reference value, freshness, signed USD price and recipient. The purchase workflow then stores each HSP stage, checks the returned payment terms and recovers uncertain responses by querying the same payment.
 
-The operator CLI covers the complete order, signing handoff, finalization and submission sequence. A separate approval binds each recipient, payer, signing request and submission. The browser shows a clearly labeled fixture walkthrough.
+The operator CLI covers the order, signing handoff, finalization and submission sequence. It verifies the confirmed payer's current balance at the configured QA token contract before exporting typed data. Saved status and approval reviews remain available when HSP is offline. A separate approval binds each recipient, payer, signing request and submission. The browser shows a clearly labeled fixture walkthrough.
 
-- **59/59 regression tests passed**, including the operator CLI and recovery paths.
-- **6/6 Chrome checks passed** at 1200px and 390px.
+- **78/78 regression tests passed** after the post-submission safeguards update, including exact-token balance, asynchronous expiry checks, offline recovery views and batched MCP responses.
+- The earlier **6/6 Chrome checks passed** at 1200px and 390px. The post-submission update changes backend and CLI code; browser checks were not rerun.
 - Actual AI/HSK RPC reads and a fresh HSP read-only connection passed on December 3.
 - Actual HSP orders, wallet signatures and payments remain unexecuted.
 
